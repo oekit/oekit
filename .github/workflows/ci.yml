@@ -49,7 +49,18 @@ jobs:
         # 被重打（校验和与 sumdb 不一致）下载会直接失败——2026-10-19 的
         # v0.5.2 tag 校验和事故就是这一类，本步会让它变红而不是流到用户。
         run: |
-          GOWORK=off go mod download
+          # 新 tag 的 sumdb 记录可能尚未可见；有界重试，不关闭校验。
+          for attempt in {1..10}; do
+            if GOWORK=off go mod download; then
+              break
+            fi
+            if [ "$attempt" -eq 10 ]; then
+              echo "::error::go mod download 连续失败 10 次（保留 sumdb 校验，未绕过）"
+              exit 1
+            fi
+            echo "::warning::go mod download 第 ${attempt} 次失败，15 秒后重试（新 tag 的 sumdb 记录可能尚未同步）"
+            sleep 15
+          done
           GOWORK=off go mod verify
           # 期望值**从 matrix.go 的登记表推导**（不再硬编码数字）——
           # 硬编码会在新增嵌套模块时立刻腐烂：kitex/cmd/thrift2openapi 加入后
