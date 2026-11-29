@@ -9,7 +9,8 @@ require (
 	github.com/oekit/bootstrap/nacos v0.3.25
 	github.com/oekit/bootstrap/obs v0.2.26
 	github.com/oekit/concurrency v0.41.0
-	github.com/oekit/core v0.18.0
+	github.com/oekit/core v0.19.0
+	github.com/oekit/core/transport/hertzbridge v0.1.0
 	github.com/oekit/data v0.25.0
 	github.com/oekit/etcdx v0.3.8
 	github.com/oekit/gormx v0.15.3
@@ -37,6 +38,8 @@ require (
 	github.com/oekit/registry/nacosimpl v0.3.0
 	github.com/oekit/timertask v0.5.13
 	github.com/oekit/timertask/redis v0.2.22
-	github.com/oekit/tracing v0.4.9
+	github.com/oekit/tracing v0.5.0
+	github.com/oekit/tracing/gormotel v0.1.0
+	github.com/oekit/tracing/redisotel v0.1.0
 	github.com/oekit/workflow v0.11.5
 )
