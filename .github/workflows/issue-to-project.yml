@@ -7,7 +7,9 @@ name: 即时入板
 on:
   issues:
     types: [opened, closed, reopened]
-  pull_request:
+  # 本 job 只检出治理仓 main 的脚本，不检出或执行 PR head；因此可用
+  # pull_request_target 让 fork PR 也能读取组织项目 token。
+  pull_request_target:
     types: [opened, closed, reopened]
   push:
     # 根 tag（v0.6.0）与嵌套 tag（hlog/v0.1.2）都算发版
@@ -40,7 +42,7 @@ jobs:
           ref: main
 
       - name: Link issue/PR to org boards
-        if: github.event_name == 'issues' || github.event_name == 'pull_request'
+        if: github.event_name == 'issues' || github.event_name == 'pull_request_target'
         env:
           GH_TOKEN: ${{ secrets.OEKIT_PROJECT_TOKEN }}
           ORG: oekit
