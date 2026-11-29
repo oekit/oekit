@@ -217,15 +217,14 @@ jobs:
           p=sys.argv[1]
           t=open(p,encoding='utf-8').read()
           pat=re.compile(r'(github[.]com/oekit/[a-z0-9-]+) (v[0-9]+[.][0-9]+[.][0-9]+)')
-          m=re.search(r'Version: "v[0-9]+[.][0-9]+[.][0-9]+"',t) or re.search(r'(github[.]com/oekit/[a-z0-9-]+) v([0-9]+)[.]([0-9]+)[.]([0-9]+)',t)
           hits=list(pat.finditer(t))
           assert hits,'matrix.go 里找不到模块版本行'
           # 挑第一个模块条目的 Version 字段降一档（与 go.mod 变体互斥覆盖）
-          m2=re.search(r'Version: "v([0-9]+)[.]([0-9]+)[.]([0-9]+)"',t)
+          m2=re.search(r'Version: \"v([0-9]+)[.]([0-9]+)[.]([0-9]+)\"',t)
           assert m2,'matrix.go 里找不到 Version 字段'
           a,b,c=int(m2.group(1)),int(m2.group(2)),int(m2.group(3))
           new_c=c-1 if c>0 else c
-          new='Version: "v%d.%d.%d"'%(a,b,new_c) if new_c!=c else 'Version: "v%d.%d.%d"'%(a,b-1 if b>0 else b,c)
+          new='Version: \"v%d.%d.%d\"'%(a,b,new_c) if new_c!=c else 'Version: \"v%d.%d.%d\"'%(a,b-1 if b>0 else b,c)
           assert t[m2.start():m2.end()]!=new,'matrix.go 降档后未变化'
           open(p,'w',encoding='utf-8').write(t[:m2.start()]+new+t[m2.end():])
           print('matrix.go-only 自证用例：已改写 Version 字段')
