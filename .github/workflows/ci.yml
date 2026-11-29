@@ -24,10 +24,11 @@ jobs:
   # 伞仓（BOM）**故意不用**共享的 oekit/.github go-ci.yml：那个 workflow 带
   # 「Check go mod tidy」门禁，而本仓的 require 是**无 import 的地板**
   # （42 个发版单元 = 41 条地板 + 伞仓自身的兼容版本快照），tidy 会把它们全部清掉。
-  # 本 workflow 因此只做三件本仓真正需要的事：
-  #   ① 生成的 matrix.go 能编译（它是机读版本快照，坏了消费方就读不到版本）；
-  #   ② 41 个地板**真的存在于 proxy 且校验和完整**（tag 被删/被重打会红）；
-  #   ③ go.mod 不会被任何工具悄悄改掉（tidy 清空地板的护栏）。
+  # 本 workflow 因此覆盖本仓真正需要的检查：
+  #   ① 生成的 matrix.go 能编译，公开快照契约有回归测试；
+  #   ② 全部登记地板**真的存在于 proxy 且校验和完整**（tag 被删/被重打会红）；
+  #   ③ go.mod 不会被任何工具悄悄改掉（tidy 清空地板的护栏）；
+  #   ④ BOM 与各仓远端最新 tag 一致，且陈旧判据自证必须判红。
   bom:
     name: BOM build & floors
     runs-on: ubuntu-latest
@@ -36,10 +37,11 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: '1.26'
-      - name: Build & vet
+      - name: Build, vet & test
         run: |
           GOWORK=off go build ./...
           GOWORK=off go vet ./...
+          GOWORK=off go test ./...
       - name: 全部地板可取 + 校验和完整
         # go mod download 只拉本仓 require 的 oekit 模块（伞仓不能 require
         # 自己）——它们各自的三方依赖被 Go 1.17+ 的模块图裁剪剪掉了（伞仓不
@@ -119,7 +121,7 @@ jobs:
       #    '/home/runner/work/oekit/oekit'`（2026-11-01 实测）⇒ 只能放在仓内子目录。
       #
       # 子目录里放的是 .py 仓（matrix-tools 无 Go 文件）⇒ 不影响本仓的
-      # `go build ./...` / `go vet ./...` / `go list -m all`。
+      # `go build ./...` / `go vet ./...` / `go test ./...` / `go list -m all`。
       # ★ 源状态由**本仓声明**（data/matrix_tools_ref），不是硬编码 main。
       #
       #   为什么：改名/口径类变更的落地顺序天然**跨仓互锁**——BOM 要按新口径重生成

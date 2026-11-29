@@ -2,7 +2,7 @@
 
 > **O**pen **E**asy **Kit** — 开源 · 易用 · 工具集合
 
-![modules](https://img.shields.io/badge/modules-23-4C6EF5) ![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white) ![CI](https://img.shields.io/badge/CI-Build%20%2B%20Vet-845EF7) ![License](https://img.shields.io/badge/License-MIT-3DA639)
+![modules](https://img.shields.io/badge/modules-23-4C6EF5) ![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white) ![CI](https://img.shields.io/badge/CI-Build%20%2B%20Vet%20%2B%20Test-845EF7) ![License](https://img.shields.io/badge/License-MIT-3DA639)
 
 oekit 是一套按能力分层的独立 Go 模块矩阵：**23 个活跃模块仓库，每仓独立发版（SemVer）、独立 CI、按需取用**。
 从 `errors` / `timex` 这类零依赖微包，到 Hertz / Kitex 生态适配器，全部遵循同一套接口分层与开发规范。
