@@ -10,8 +10,9 @@ on:
   pull_request:
     types: [opened, closed, reopened]
   push:
-    # 根 tag（v0.6.0）与嵌套 tag（hlog/v0.1.2）都算发版
-    tags: ['*']
+    # 根 tag（v0.6.0）与嵌套 tag（hlog/v0.1.2）都算发版；
+    # `*` 不匹配 `/`，必须用 `**` 才能覆盖嵌套模块 tag。
+    tags: ['**']
     branches: [main, master]
 
 permissions:
