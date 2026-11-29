@@ -68,10 +68,10 @@ go get github.com/oekit/oekit@latest
 
 > **Go 版本**：本仓（BOM 快照）要求 **Go ≥ 1.26.0**——`go get github.com/oekit/oekit@latest`
 > 会把下游 go.mod 的 `go` 指令抬到 1.26.0（实测：`go: upgraded go 1.24 => 1.26.0`）。
-> 只按需取单个模块则不受此限：轻量模块（pkg / logx / core / concurrency / registry /
-> timertask / workflow 等）要求 Go ≥ 1.24，框架生态那几个
-> （hertz / kitex / httpx / middleware / tracing / k8s / etcdx / network / nns-endpoint）
-> 要求 Go ≥ 1.26——**各仓的 `go.mod` 是唯一权威**，本 badge 只描述伞仓自身。
+> 只按需取单个模块时，Go 地板由该模块自己的 `go.mod` 决定。README 过去把
+> pkg / logx / core / concurrency / registry / timertask / workflow 等轻量模块标为
+> Go ≥ 1.24，但这些模块当前 tag 的 `go.mod` 均已要求 **Go ≥ 1.26.0**；
+> **各仓的 `go.mod` 是唯一权威**，本 badge 只描述伞仓自身。
 
 ## 兼容矩阵快照（BOM 模块）
 
