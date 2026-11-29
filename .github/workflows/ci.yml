@@ -40,6 +40,12 @@ jobs:
         run: |
           GOWORK=off go build ./...
           GOWORK=off go vet ./...
+      - name: Test (公开 API 回归，oekit/oekit#249)
+        # matrix_contract_test.go 只依赖公开 API、不硬编码数量/版本，
+        # 随生成快照演进；-race 守护 v0.2.0 记录过的并发读写事故形态。
+        run: |
+          GOWORK=off go test -count=1 ./...
+          GOWORK=off go test -race -count=1 ./...
       - name: 全部地板可取 + 校验和完整
         # go mod download 只拉本仓 require 的 oekit 模块（伞仓不能 require
         # 自己）——它们各自的三方依赖被 Go 1.17+ 的模块图裁剪剪掉了（伞仓不
@@ -203,6 +209,65 @@ jobs:
             exit 1
           fi
           echo "✓ 判据自证通过：故意陈旧的 BOM 被判红（退出码 1）"
+          # —— 第二变体（oekit/oekit#254-1）：只改 matrix.go 版本字段 ——
+          # 第一变体只动 go.mod；若未来比较代码漏掉 matrix.go，本变体必须仍红。
+          MG="$PROOF/oekit/matrix.go"
+          python3 -c "
+          import re,sys
+          p=sys.argv[1]
+          t=open(p,encoding='utf-8').read()
+          pat=re.compile(r'(github[.]com/oekit/[a-z0-9-]+) (v[0-9]+[.][0-9]+[.][0-9]+)')
+          m=re.search(r'Version: "v[0-9]+[.][0-9]+[.][0-9]+"',t) or re.search(r'(github[.]com/oekit/[a-z0-9-]+) v([0-9]+)[.]([0-9]+)[.]([0-9]+)',t)
+          hits=list(pat.finditer(t))
+          assert hits,'matrix.go 里找不到模块版本行'
+          # 挑第一个模块条目的 Version 字段降一档（与 go.mod 变体互斥覆盖）
+          m2=re.search(r'Version: "v([0-9]+)[.]([0-9]+)[.]([0-9]+)"',t)
+          assert m2,'matrix.go 里找不到 Version 字段'
+          a,b,c=int(m2.group(1)),int(m2.group(2)),int(m2.group(3))
+          new_c=c-1 if c>0 else c
+          new='Version: "v%d.%d.%d"'%(a,b,new_c) if new_c!=c else 'Version: "v%d.%d.%d"'%(a,b-1 if b>0 else b,c)
+          assert t[m2.start():m2.end()]!=new,'matrix.go 降档后未变化'
+          open(p,'w',encoding='utf-8').write(t[:m2.start()]+new+t[m2.end():])
+          print('matrix.go-only 自证用例：已改写 Version 字段')
+          " "$MG"
+          set +e
+          MATRIX_BASE="$PROOF" python3 matrix-tools/scripts/gen_matrix_go.py --check
+          rc2=$?
+          set -e
+          if [ "$rc2" -ne 1 ]; then
+            echo "::error::自证第二变体失败：只改 matrix.go 未被判红（期望退出码 1，实际 ${rc2}）——比较代码漏了 matrix.go 的回归被自证抓住了"
+            exit 1
+          fi
+          echo "✓ 自证第二变体通过：只改 matrix.go 也被判红"
+          # 还原 go.mod+matrix.go（第一变体已改 go.mod），供后续步骤用干净副本
+          cp "$GITHUB_WORKSPACE/go.mod" "$PROOF/oekit/go.mod"
+          cp "$GITHUB_WORKSPACE/matrix.go" "$PROOF/oekit/matrix.go"
+      - name: 登记根模块双产物存在性（oekit/oekit#254-2）
+        # #254：gen_matrix_go 在根仓无根 SemVer tag 时会 continue（静默跳过）
+        # ⇒ 若 matrix.go 与 go.mod 同步缺项，模块计数与新鲜度比较可能自洽地绿。
+        # ⇒ 新鲜度判定**之前**先断言：matrix.py 登记的每个根模块都同时存在于
+        #   go.mod（地板行）与 matrix.go（条目）——缺任一即红，不给静默消失留门。
+        run: |
+          set -euo pipefail
+          python3 -c "
+          import sys,re
+          sys.path.insert(0, 'matrix-tools')
+          from matrix import MODULES
+          gm=open('go.mod',encoding='utf-8').read()
+          mg=open('matrix.go',encoding='utf-8').read()
+          missing=[]
+          for mod in MODULES:
+            path=f'github.com/oekit/{mod}'
+            if not re.search(r'^\s*'+re.escape(path)+r'\s+v\d', gm, re.M):
+              missing.append(f'{mod}: go.mod 缺地板行')
+            if path not in mg:
+              missing.append(f'{mod}: matrix.go 缺条目')
+          if missing:
+            print('::error::登记根模块在双产物中缺席（#254 静默消失护栏）：')
+            for x in missing: print('  - '+x)
+            sys.exit(1)
+          print(f'✓ {len(MODULES)} 个登记根模块在 go.mod 与 matrix.go 双产物齐全')
+          "
       - name: BOM 新鲜度（快照 vs 各仓远端最新 tag）
         run: |
           set -uo pipefail
