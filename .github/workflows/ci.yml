@@ -23,10 +23,10 @@ permissions:
 jobs:
   # 伞仓（BOM）**故意不用**共享的 oekit/.github go-ci.yml：那个 workflow 带
   # 「Check go mod tidy」门禁，而本仓的 require 是**无 import 的地板**
-  # （36 个发版单元的兼容版本快照），tidy 会把它们全部清掉。
+  # （42 个发版单元 = 41 条地板 + 伞仓自身的兼容版本快照），tidy 会把它们全部清掉。
   # 本 workflow 因此只做三件本仓真正需要的事：
   #   ① 生成的 matrix.go 能编译（它是机读版本快照，坏了消费方就读不到版本）；
-  #   ② 35 个地板**真的存在于 proxy 且校验和完整**（tag 被删/被重打会红）；
+  #   ② 41 个地板**真的存在于 proxy 且校验和完整**（tag 被删/被重打会红）；
   #   ③ go.mod 不会被任何工具悄悄改掉（tidy 清空地板的护栏）。
   bom:
     name: BOM build & floors
@@ -49,7 +49,21 @@ jobs:
         # 被重打（校验和与 sumdb 不一致）下载会直接失败——2026-10-19 的
         # v0.5.2 tag 校验和事故就是这一类，本步会让它变红而不是流到用户。
         run: |
-          GOWORK=off go mod download
+          # 有界重试（oekit/oekit#244）：新模块 tag 发布后的 sum.golang.org
+          # 收录有传播窗口（实测 ~45 分钟内 404），BOM 紧跟发版生成是正常
+          # 流程 ⇒ 无重试时 PR/main 在窗口内必误红。重试只覆盖 download 的
+          # 瞬时 404/网络错；**不关 GOSUMDB、不吞错误**——5 次耗尽仍红
+          # （真缺版本/校验和不一致照样失败），verify 单发不重试。
+          ok=""
+          for i in 1 2 3 4 5; do
+            if GOWORK=off go mod download; then ok=1; break; fi
+            echo "::warning::go mod download 失败（第 $i/5 次）——sumdb 传播窗口或网络抖动，退避重试"
+            sleep $((i * 20))
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::go mod download 连续 5 次失败（重试耗尽；若为真缺版本/校验和不一致，本行之前的错误即根因）"
+            exit 1
+          fi
           GOWORK=off go mod verify
           # 期望值**从 matrix.go 的登记表推导**（不再硬编码数字）——
           # 硬编码会在新增嵌套模块时立刻腐烂：kitex/cmd/thrift2openapi 加入后
