@@ -160,12 +160,44 @@ jobs:
           # 不是远端 main 的产物）⇒ 用符号链接，不重新 clone。
           ln -s "$GITHUB_WORKSPACE" "$BASE/oekit"
           echo "BASE=${BASE}（BASE/oekit → 本仓检出）"
+      - name: 登记根模块不得静默消失
+        # 生成器遇到没有根 SemVer tag 的仓会 continue；若两个产物同步缺项，
+        # 计数与新鲜度比较仍可能自洽。这里按治理仓登记表强制每个根模块存在。
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re
+          import sys
+
+          sys.path.insert(0, "matrix-tools")
+          import matrix
+
+          matrix_text = open("matrix.go", encoding="utf-8").read()
+          gomod_text = open("go.mod", encoding="utf-8").read()
+          missing_matrix = [
+              repo for repo in matrix.MODULES
+              if f'Path: "github.com/{matrix.ORG}/{repo}"' not in matrix_text
+          ]
+          missing_gomod = [
+              repo for repo in matrix.MODULES
+              if not re.search(
+                  rf'^\s*github\.com/{re.escape(matrix.ORG)}/{re.escape(repo)}\s+v',
+                  gomod_text,
+                  re.MULTILINE,
+              )
+          ]
+          if missing_matrix or missing_gomod:
+              print(f"::error::登记根模块缺失：matrix.go={missing_matrix}，go.mod={missing_gomod}", file=sys.stderr)
+              sys.exit(1)
+          print(f"PASS: {len(matrix.MODULES)} 个登记根模块均存在于 matrix.go 与 go.mod")
+          PY
       - name: 判据自证——故意陈旧的 BOM 必须被判红（否则这道门禁没有牙齿）
         # 自证必须**先于**主判定跑：主判定红的时候，正是最需要自证的时候。
         # 若把自证放在判定之后，红了就永远执行不到 ⇒ 「自证全绿」只说明
         # 「绿的时候它会跑」（本轮 oekit/oekit#98 的门禁纪律）。
         #
-        # 造一份**故意陈旧**的快照（把某个地板降到上一版）⇒ 判据必须判它红。
+        # 分别造两份**故意陈旧**的快照：只改 go.mod、只改 matrix.go。
+        # 两个产物都必须让判据返回 1；否则比较分支漏掉哪个产物，门禁就失牙。
         # 判红的口径用**退出码**（1=真漂移），不看输出文本。
         run: |
           set -euo pipefail
@@ -216,7 +248,33 @@ jobs:
             echo "::error::判据自证失败：故意陈旧的 BOM 未被判红（期望退出码 1=真漂移，实际 ${rc}）——这道门禁没有牙齿，先修判据再谈门禁"
             exit 1
           fi
-          echo "✓ 判据自证通过：故意陈旧的 BOM 被判红（退出码 1）"
+          echo "✓ 判据自证通过：故意陈旧的 go.mod 被判红（退出码 1）"
+
+          cp "$GITHUB_WORKSPACE/go.mod" "$PROOF/oekit/go.mod"
+          cp "$GITHUB_WORKSPACE/matrix.go" "$PROOF/oekit/matrix.go"
+          python3 -c "
+          import re,sys
+          p=sys.argv[1]
+          t=open(p,encoding='utf-8').read()
+          pat=re.compile(r'(\{Path: \"github[.]com/oekit/[a-z0-9-]+\", Repo: \"[^\"]+\", Version: \"v[0-9]+[.][0-9]+[.])([0-9]+)(\")')
+          m=pat.search(t)
+          assert m,'matrix.go 里找不到模块版本字段'
+          prefix,patch,suffix=m.group(1),m.group(2),m.group(3)
+          new_patch=str(int(patch)+1)
+          new=t[:m.start(2)]+new_patch+t[m.end(2):]
+          assert new != t,'自证用的 matrix.go 未变化'
+          open(p,'w',encoding='utf-8').write(new)
+          print('自证用的陈旧 matrix.go 版本：',m.group(0),'→',prefix+new_patch+suffix)
+          " "$PROOF/oekit/matrix.go"
+          set +e
+          MATRIX_BASE="$PROOF" python3 matrix-tools/scripts/gen_matrix_go.py --check
+          rc=$?
+          set -e
+          if [ "$rc" -ne 1 ]; then
+            echo "::error::判据自证失败：故意陈旧的 matrix.go 未被判红（期望退出码 1=真漂移，实际 ${rc}）——matrix.go 比较分支没有牙齿"
+            exit 1
+          fi
+          echo "PASS: 判据自证通过：故意陈旧的 matrix.go 被判红（退出码 1）"
       - name: BOM 新鲜度（快照 vs 各仓远端最新 tag）
         run: |
           set -uo pipefail
