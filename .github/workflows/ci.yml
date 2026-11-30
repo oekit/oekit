@@ -273,7 +273,7 @@ jobs:
             path=f'github.com/oekit/{mod}'
             if not re.search(r'^\s*'+re.escape(path)+r'\s+v\d', gm, re.M):
               missing.append(f'{mod}: go.mod 缺地板行')
-            if path not in mg:
+            if not re.search(r'^\s*\{Path: "'+re.escape(path)+r'",', mg, re.M):
               missing.append(f'{mod}: matrix.go 缺条目')
           if missing:
             print('::error::登记根模块在双产物中缺席（#254 静默消失护栏）：')
