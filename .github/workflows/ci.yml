@@ -224,7 +224,10 @@ jobs:
           fi
           echo "✓ 判据自证通过：故意陈旧的 BOM 被判红（退出码 1）"
           # —— 第二变体（oekit/oekit#254-1）：只改 matrix.go 版本字段 ——
-          # 第一变体只动 go.mod；若未来比较代码漏掉 matrix.go，本变体必须仍红。
+          # 先还原第一变体改过的 go.mod，确保第二变体的判红只能来自 matrix.go；
+          # 否则比较器漏检 matrix.go 时，残留的陈旧 go.mod 仍会让它返回 1，形成假阳性。
+          cp "$GITHUB_WORKSPACE/go.mod" "$PROOF/oekit/go.mod"
+          cp "$GITHUB_WORKSPACE/matrix.go" "$PROOF/oekit/matrix.go"
           MG="$PROOF/oekit/matrix.go"
           python3 -c "
           import re,sys
