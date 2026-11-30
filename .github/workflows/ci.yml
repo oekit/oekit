@@ -64,8 +64,12 @@ jobs:
           ok=""
           for i in 1 2 3 4 5; do
             if GOWORK=off go mod download; then ok=1; break; fi
-            echo "::warning::go mod download 失败（第 $i/5 次）——sumdb 传播窗口或网络抖动，退避重试"
-            sleep $((i * 20))
+            if [ "$i" -lt 5 ]; then
+              echo "::warning::go mod download 失败（第 $i/5 次）——sumdb 传播窗口或网络抖动，退避重试"
+              sleep $((i * 20))
+            else
+              echo "::warning::go mod download 第 5/5 次仍失败，重试耗尽"
+            fi
           done
           if [ "$ok" != "1" ]; then
             echo "::error::go mod download 连续 5 次失败（重试耗尽；若为真缺版本/校验和不一致，本行之前的错误即根因）"
