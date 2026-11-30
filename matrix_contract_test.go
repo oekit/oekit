@@ -12,6 +12,7 @@ package oekit
 
 import (
 	"reflect"
+	"slices"
 	"testing"
 )
 
@@ -154,3 +155,28 @@ func TestBreakingModulesOrderAndUnknown(t *testing.T) {
 // 防御 reflect 未使用时的编译错误（copy-isolation 用 reflect.DeepEqual 的场
 // 景在顺序测试里；此处显式引用以防 import 被误删后测试仍编译通过的错误安全感）。
 var _ = reflect.DeepEqual
+
+func TestMatrixBreakingContentConsistency(t *testing.T) {
+	// slices.Equal 统一 nil/空切片，只比较 breaking 内容而不混入表示差异。
+	for _, m := range Matrix() {
+		if got, want := BreakingOf(m.Path), m.Breaking; !slices.Equal(got, want) {
+			t.Errorf("BreakingOf(%q) 与 Matrix().Breaking 不一致：got %d 条，want %d 条", m.Path, len(got), len(want))
+		}
+	}
+}
+
+func TestBreakingModulesCopyIsolation(t *testing.T) {
+	first := BreakingModules()
+	if len(first) == 0 {
+		t.Fatal("BreakingModules() 返回空——快照损坏")
+	}
+	want := first[0]
+	first[0] = "github.com/example/tampered"
+	again := BreakingModules()
+	if len(again) == 0 {
+		t.Fatal("对 BreakingModules 副本的改写穿透到了快照")
+	}
+	if again[0] != want {
+		t.Fatalf("BreakingModules() 返回的切片与快照共享底层数组——副本隔离失效")
+	}
+}
