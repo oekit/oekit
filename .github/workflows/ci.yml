@@ -55,6 +55,7 @@ jobs:
         # 被重打（校验和与 sumdb 不一致）下载会直接失败——2026-10-19 的
         # v0.5.2 tag 校验和事故就是这一类，本步会让它变红而不是流到用户。
         run: |
+          set -euo pipefail
           # 有界重试（oekit/oekit#244）：新模块 tag 发布后的 sum.golang.org
           # 收录有传播窗口（实测 ~45 分钟内 404），BOM 紧跟发版生成是正常
           # 流程 ⇒ 无重试时 PR/main 在窗口内必误红。重试只覆盖 download 的
@@ -76,8 +77,9 @@ jobs:
           # 实际 37 而期望仍写 36 ⇒ main 恒红 ⇒ 本仓所有 PR 合不进去。
           # matrix.go 是 BOM 自身的登记表（gen_matrix_go.py 的产物），
           # 它的 module 条目数 = 地板数（伞仓自身不在 go.mod 里）。
-          expect=$(grep -cE '^	{Path: "github.com/oekit/' matrix.go || true)
-          n=$(GOWORK=off go list -m all | grep -c '^github.com/oekit/' || true)
+          expect=$(grep -cE '^	{Path: "github.com/oekit/' matrix.go)
+          modules=$(GOWORK=off go list -m all)
+          n=$(printf '%s\n' "$modules" | grep -c '^github.com/oekit/' || true)
           echo "模块图里的 oekit 模块：$n（登记表推导的期望值：$expect 个地板 + 伞仓自身 = $((expect + 1))）"
           if [ "$n" -ne $((expect + 1)) ]; then
             echo "::error::模块图里的 oekit 模块数应为 $((expect + 1))（= matrix.go 登记的 $expect 个地板 + 伞仓自身），实际 $n"
