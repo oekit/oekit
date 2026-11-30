@@ -154,6 +154,7 @@ jobs:
       # 子目录里放的是 .py 仓（matrix-tools 无 Go 文件）⇒ 不影响本仓的
       # `go build ./...` / `go vet ./...` / `go list -m all`。
       # ★ 源状态由**本仓声明**（data/matrix_tools_ref），不是硬编码 main。
+      #   文件缺失或内容为空白时必须失败，不能隐式退回可变的 main。
       #
       #   为什么：改名/口径类变更的落地顺序天然**跨仓互锁**——BOM 要按新口径重生成
       #   （kitx→authx 改名 + 地板对齐），而新口径的生成器此刻在 matrix-tools 的
@@ -166,8 +167,15 @@ jobs:
       - name: Determine matrix-tools ref（伞仓声明的源状态）
         id: src
         run: |
-          ref=$(cat data/matrix_tools_ref 2>/dev/null | tr -d '[:space:]')
-          [ -n "$ref" ] || ref=main
+          if [ ! -f data/matrix_tools_ref ]; then
+            echo "::error::缺少 data/matrix_tools_ref——必须显式声明 matrix-tools 源状态，不能隐式退回 main"
+            exit 1
+          fi
+          ref=$(tr -d '[:space:]' < data/matrix_tools_ref)
+          if [ -z "$ref" ]; then
+            echo "::error::data/matrix_tools_ref 为空——必须显式声明 matrix-tools 源状态，不能隐式退回 main"
+            exit 1
+          fi
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         with:
