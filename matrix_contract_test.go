@@ -17,6 +17,7 @@ import (
 
 // TestMatrixVersionsConsistency 契约一：三套索引互相一致。
 //   - Matrix()[i] 的 (Path, Version) 必须能在 Versions() 里查到同值；
+//   - Versions() 不得包含 Matrix() 之外的路径；
 //   - VersionOf 与 Versions() 同源；
 //   - HasBreaking 与 BreakingOf 长度一致。
 func TestMatrixVersionsConsistency(t *testing.T) {
@@ -25,10 +26,15 @@ func TestMatrixVersionsConsistency(t *testing.T) {
 		t.Fatal("Matrix() 返回空——生成器或快照损坏")
 	}
 	versions := Versions()
+	matrixPaths := make(map[string]struct{}, len(mods))
 	for _, m := range mods {
 		if m.Path == "" || m.Version == "" {
 			t.Fatalf("模块声明缺 Path/Version：%+v", m)
 		}
+		if _, exists := matrixPaths[m.Path]; exists {
+			t.Errorf("Matrix() 含重复模块路径 %q", m.Path)
+		}
+		matrixPaths[m.Path] = struct{}{}
 		if v := VersionOf(m.Path); v != m.Version {
 			t.Errorf("VersionOf(%q) = %q，与 Matrix().Version %q 不一致", m.Path, v, m.Version)
 		}
@@ -39,9 +45,16 @@ func TestMatrixVersionsConsistency(t *testing.T) {
 			t.Errorf("HasBreaking(%q)=%v 与 BreakingOf 长度 %d 不一致", m.Path, has, len(list))
 		}
 	}
-	for path := range versions {
-		if VersionOf(path) == "" {
-			t.Errorf("Versions() 含 %q 但 VersionOf 查不到——两套索引漂移", path)
+	if len(versions) != len(matrixPaths) {
+		t.Errorf("Versions() 路径数 %d 与 Matrix() 路径数 %d 不一致", len(versions), len(matrixPaths))
+	}
+	for path, version := range versions {
+		if _, exists := matrixPaths[path]; !exists {
+			t.Errorf("Versions() 含 %q 但 Matrix() 未收录——两套索引漂移", path)
+			continue
+		}
+		if v := VersionOf(path); v != version {
+			t.Errorf("VersionOf(%q) = %q，与 Versions() %q 不一致", path, v, version)
 		}
 	}
 }
