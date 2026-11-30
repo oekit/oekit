@@ -1,17 +1,18 @@
 # 各模块仓放置于 .github/workflows/issue-to-project.yml
-# 目的：issue/PR 开闭、tag 推送、README 安装行变更 → 立刻进/刷 org 大盘。
+# 目的：issue/PR 开闭、标题编辑、tag 推送、README 安装行变更 → 立刻进/刷 org 大盘。
+# 标题编辑会改变看板 Kind/Scope 等推导字段，需要即时重刷。
 # 依赖 oekit/.github 的 scripts/sync-projects.py（checkout 下游仓复用）。
 
 name: 即时入板
 
 on:
   issues:
-    types: [opened, closed, reopened]
+    types: [opened, closed, reopened, edited]
   pull_request_target:
     # pull_request_target 而非 pull_request（oekit/oekit#251）：fork PR 拿不到
     # 组织 secret（OEKIT_PROJECT_TOKEN）⇒ 入板必然失败。安全前提：本 job 只
     # checkout 治理仓 oekit/.github 的 main，**从不检出/执行 PR head**。
-    types: [opened, closed, reopened]
+    types: [opened, closed, reopened, edited]
   push:
     # 根 tag（v0.6.0）与嵌套 tag（hlog/v0.1.2）都算发版。
     # ★ `*` 只匹配不含 `/` 的 tag 名 ⇒ 嵌套 tag（a/b/v0.1.0）不触发
