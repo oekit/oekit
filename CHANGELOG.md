@@ -3,6 +3,34 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.7.27] — 2026-11-30
+
+### fix(bom)/ci/test：矩阵快照 v0.7.27 + 14 条单的修复与门禁落地
+
+- fix(bom): BreakingOf 区分「已知且无 breaking 记录」（返回非 nil 空切片）与「未收录」（返回 nil），同一事实不再有两个公开表示（#287）
+  - 修法落在生成器 matrix-tools（gen_matrix_go.py），本仓产物由生成器重生成（const Version v0.7.27）
+  - matrix_contract_test.go 补契约：nil 语义与 Matrix()[i].Breaking 逐模块对齐
+- fix(bom): 发布 tag 与 matrix.go 的 const Version 对齐（BOM 重生成至 v0.7.27），杜绝「tag 声明旧 Version」（#266）
+- ci: 新增门禁——发布 tag 必须与 matrix.go 的 const Version 一致，不一致即红（#267）
+- ci: 新鲜度自证的第二变体先还原 go.mod 快照，避免第一变体的残留造成假阳性（#268）
+- fix(ci): pull_request_target 事件也要触发看板 Link 步骤（此前被条件跳过）（#269）
+- test: copy-isolation 判据补上「改值」穿透路径，不再只查追加路径（#270）
+- docs: 架构图 Go 地板对齐 1.26+，浅色文字换成可读对比度的色值（#271）
+- fix(ci): issue/PR 标题编辑事件也触发看板刷新（此前看板推导字段不更新）（#280）
+- ci: go mod download 重试耗尽后不再多睡 100 秒（#281）
+- docs: 徽章与注释去掉写死的模块计数（#282）
+- test: Versions/Matrix 双向一致性判据补真（原先恒真，等于没判）（#286）
+- ci: 根模块存在性判据按快照里的精确路径匹配，注释里出现的路径不再算命中（#290）
+- ci: go list 失败时模块计数不再被掩盖（fail loud，不再吞掉失败）（#291）
+- test: breaking 索引补内容一致性与副本隔离判据（#292）
+
+## [v0.7.24] — 2026-11-30
+
+### chore(bom): BOM 快照重生成——治理尾波 42 模块（const Version v0.7.24）
+
+- 根模块与对应嵌套模块入账（oekit#262）。
+- 备注：该快照已合入 main，但远端始终未出现 v0.7.24 tag ⇒ 本节按提交事实补记（补记自 #272 收口）。
+
 ## [v0.7.19] — 2026-11-30
 
 - 矩阵快照更新：concurrency v0.40.0→v0.41.0、gormx v0.14.2→v0.15.3、logx v0.12.1→v0.13.0、pkg v0.60.0→v0.62.0。

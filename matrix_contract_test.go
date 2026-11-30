@@ -179,6 +179,27 @@ func TestMatrixBreakingContentConsistency(t *testing.T) {
 	}
 }
 
+// TestBreakingOfKnownModuleIsEmptyNotNil 契约四：BreakingOf 必须能区分
+// 「已知但没有 breaking 记录」（返回**非 nil 的空切片**）与「未收录模块」（返回 nil）。
+//
+// 背景（oekit/oekit#287）：旧实现只读稀疏的 breakingSnapshot ⇒ 两者都返回 nil
+// ⇒ 同一事实出现两个公开表示（Matrix()[i].Breaking 序列化为 []、BreakingOf
+// 序列化为 null）⇒ 消费方按文档用 nil 识别「未收录」时会误判已知模块。
+//
+// 判据要点：nil 与空切片在 slices.Equal 下**不可区分** ⇒ 这里必须显式比 nil 性。
+func TestBreakingOfKnownModuleIsEmptyNotNil(t *testing.T) {
+	for _, m := range Matrix() {
+		got := BreakingOf(m.Path)
+		if (got == nil) != (m.Breaking == nil) {
+			t.Errorf("BreakingOf(%q) 的 nil 语义与 Matrix().Breaking 不一致：got=%v want=%v",
+				m.Path, got == nil, m.Breaking == nil)
+		}
+	}
+	if BreakingOf("github.com/oekit/not-a-real-module") != nil {
+		t.Error("未收录模块的 BreakingOf 应返回 nil")
+	}
+}
+
 func TestBreakingModulesCopyIsolation(t *testing.T) {
 	first := BreakingModules()
 	if len(first) == 0 {
