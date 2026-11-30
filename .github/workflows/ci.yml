@@ -311,7 +311,12 @@ jobs:
             path=f'github.com/oekit/{mod}'
             if not re.search(r'^\s*'+re.escape(path)+r'\s+v\d', gm, re.M):
               missing.append(f'{mod}: go.mod 缺地板行')
-            if not re.search(r'^\s*\{Path: "'+re.escape(path)+r'",', mg, re.M):
+            # ⚠️ 这段 python 跑在 python3 -c "..." 里 ⇒ 壳会吃掉源码里的**双引号**
+            # （#293 的写法把双引号直接写进正则 ⇒ 壳里被吞 ⇒ Python 收到的正则没有引号
+            #  ⇒ 23 个登记根模块**全部**被判「matrix.go 缺条目」⇒ 判据恒红）。
+            # ⇒ 改用 chr(34) 在 Python 侧构造引号（壳里不再出现双引号），
+            # 并允许逗号前有空白（gofmt 的列对齐会插空格）。
+            if not re.search(r'^\s*\{Path: '+chr(34)+re.escape(path)+chr(34)+r'\s*,', mg, re.M):
               missing.append(f'{mod}: matrix.go 缺条目')
           if missing:
             print('::error::登记根模块在双产物中缺席（#254 静默消失护栏）：')
