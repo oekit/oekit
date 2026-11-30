@@ -1,4 +1,4 @@
-# 本仓的 go.mod 是**无 import 的地板**（32 个发版单元的兼容版本快照），
+# 本仓的 go.mod 是**无 import 的地板**（全部发版单元的兼容版本快照，份数由 matrix-tools 生成），
 # 由 matrix-tools/scripts/gen_matrix_go.py 生成；`go mod tidy` 会把没有
 # import 的 require 全部清空——所以本仓**不跑 tidy**。
 #

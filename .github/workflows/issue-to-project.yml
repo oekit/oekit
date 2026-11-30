@@ -6,12 +6,12 @@ name: 即时入板
 
 on:
   issues:
-    types: [opened, closed, reopened]
+    types: [opened, edited, closed, reopened]
   pull_request_target:
     # pull_request_target 而非 pull_request（oekit/oekit#251）：fork PR 拿不到
     # 组织 secret（OEKIT_PROJECT_TOKEN）⇒ 入板必然失败。安全前提：本 job 只
     # checkout 治理仓 oekit/.github 的 main，**从不检出/执行 PR head**。
-    types: [opened, closed, reopened]
+    types: [opened, edited, closed, reopened]
   push:
     # 根 tag（v0.6.0）与嵌套 tag（hlog/v0.1.2）都算发版。
     # ★ `*` 只匹配不含 `/` 的 tag 名 ⇒ 嵌套 tag（a/b/v0.1.0）不触发
@@ -45,7 +45,9 @@ jobs:
           ref: main
 
       - name: Link issue/PR to org boards
-        if: github.event_name == 'issues' || github.event_name == 'pull_request'
+        # pull_request_target 也要入板（oekit/oekit#269）：触发改了 target，
+        # 条件没跟 ⇒ fork PR 空跑成功、看板没进，表面全绿最误导。
+        if: github.event_name == 'issues' || github.event_name == 'pull_request' || github.event_name == 'pull_request_target'
         env:
           GH_TOKEN: ${{ secrets.OEKIT_PROJECT_TOKEN }}
           ORG: oekit

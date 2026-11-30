@@ -26,7 +26,7 @@ jobs:
   # （42 个发版单元 = 41 条地板 + 伞仓自身的兼容版本快照），tidy 会把它们全部清掉。
   # 本 workflow 因此只做三件本仓真正需要的事：
   #   ① 生成的 matrix.go 能编译（它是机读版本快照，坏了消费方就读不到版本）；
-  #   ② 41 个地板**真的存在于 proxy 且校验和完整**（tag 被删/被重打会红）；
+  #   ② 全部登记地板**真的存在于 proxy 且校验和完整**（tag 被删/被重打会红；份数由 matrix.go 推导，不硬编码）；
   #   ③ go.mod 不会被任何工具悄悄改掉（tidy 清空地板的护栏）。
   bom:
     name: BOM build & floors
@@ -63,7 +63,9 @@ jobs:
           ok=""
           for i in 1 2 3 4 5; do
             if GOWORK=off go mod download; then ok=1; break; fi
-            echo "::warning::go mod download 失败（第 $i/5 次）——sumdb 传播窗口或网络抖动，退避重试"
+            echo "::warning::go mod download 失败（第 $i/5 次）——sumdb 传播窗口或网络抖动"
+            # 第 5 次失败后不再退避（oekit/oekit#281）：没有下一次重试，白睡 100s 只推迟报错
+            [ "$i" = "5" ] && break
             sleep $((i * 20))
           done
           if [ "$ok" != "1" ]; then
@@ -151,7 +153,7 @@ jobs:
         # 判据要读两样事实：
         #   ① 各仓**远端最新 tag**（走 HTTPS，不需要 clone）；
         #   ② 各仓在那个 tag 上的 **go 指令**（Go 地板 ⇒ 需要本地 clone 拿到 tag）。
-        # ⇒ 这里把 24 个模块仓克隆到 BASE 下（清单来自 matrix.py，不是手写硬编码——
+        # ⇒ 这里把全部根模块仓克隆到 BASE 下（清单来自 matrix.py，不是手写硬编码——
         # 旧硬编码含已删的仓，clone 404 会让 workflow 直接起不来）。
         run: |
           set -euo pipefail

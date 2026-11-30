@@ -56,9 +56,13 @@ func TestMatrixCopyIsolation(t *testing.T) {
 	// 改写首个模块的标量字段
 	fresh[0].Version = "v9.9.9"
 	fresh[0].Path = "github.com/example/tampered"
-	// 改写嵌套 Breaking（有则改值，无则追加——两种穿透路径都堵）
+	// 改写嵌套 Breaking——非空与追加两个分支写入**相同**的 Version/Line 哨兵，
+	// 且用 || 断言任一字段穿透即失败（oekit/oekit#270）：只写 Version、断言
+	// Version&&Line 的旧写法对「浅复制 Breaking 切片」的故障形态漏检——浅复制
+	// 时改 Version 会穿透、Line 保持原值，AND 条件恒假 ⇒ 测试空转。
 	if len(fresh[0].Breaking) > 0 {
 		fresh[0].Breaking[0].Version = "v9.9.9"
+		fresh[0].Breaking[0].Line = "injected"
 	} else {
 		fresh[0].Breaking = append(fresh[0].Breaking,
 			Breaking{Version: "v9.9.9", Line: "injected"})
@@ -72,8 +76,8 @@ func TestMatrixCopyIsolation(t *testing.T) {
 			t.Fatalf("对副本的改写穿透到了快照（Version：%s）", m.Path)
 		}
 		for _, b := range m.Breaking {
-			if b.Version == "v9.9.9" && b.Line == "injected" {
-				t.Fatalf("对嵌套 Breaking 的追加穿透到了快照（%s）", m.Path)
+			if b.Version == "v9.9.9" || b.Line == "injected" {
+				t.Fatalf("对嵌套 Breaking 的改写/追加穿透到了快照（%s：%v/%s）", m.Path, b.Version, b.Line)
 			}
 		}
 	}
