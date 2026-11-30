@@ -3,6 +3,57 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.7.26] — 2026-11-30
+
+### chore: BOM 快照重生成——nns/nacos v0.1.0 入账（43 发版单元，const Version v0.7.26）
+
+- 新增嵌套发版单元 `github.com/oekit/nns/nacos v0.1.0`，NESTED 登记对齐到 19。
+- 治理尾波全量 tag 入账，快照共 43 个发版单元（oekit#262）。
+
+## [v0.7.25] — 2026-11-30
+
+### chore: BOM 快照重生成——timertask/redis v0.2.9 入账（43 发版单元，const Version v0.7.25）
+
+- 新增嵌套发版单元 `github.com/oekit/timertask/redis v0.2.9`。
+- 治理尾波全量 tag 入账（oekit#262）。
+
+## [v0.7.24] — 2026-11-30
+
+### chore: BOM 快照重生成——治理尾波 42 模块（const Version v0.7.24）
+
+- 根模块：pkg v0.65.0、core v0.21.0、concurrency v0.42.0、nns v0.13.0、httpx v0.16.0、hertz v0.17.0、kitex v0.10.4、nns-endpoint v0.5.4、data v0.25.2、etcdx v0.4.1、network v0.14.0 及对应嵌套模块入账（oekit#262）。
+- 备注：该快照已合入 main，但远端未发现 `v0.7.24` tag；本节按提交事实补记。
+
+## [v0.7.23] — 2026-11-29
+
+### chore: BOM 快照重生成——hertz v0.15.0 与三个嵌套模块入账
+
+- hertz v0.15.0、hertz 三个嵌套模块与 `core/transport/hertzbridge v0.1.1` 地板与条目入账。
+
+## [v0.7.22] — 2026-11-29
+
+### chore: BOM 快照重生成——hertz 三嵌套入 BOM（41 模块）
+
+- hertz 三个嵌套模块入账，NESTED 登记由 15 对齐到 18。
+
+## [v0.7.21] — 2026-11-29
+
+### chore: BOM 快照重生成——级联发版波地板追平
+
+- 18 个仓的新 tag 入账，breakingIndex 全波收录。
+
+## [v0.7.20] — 2026-11-29
+
+### chore: BOM 快照重生成——core v0.19.0 / tracing v0.5.0 与三个新嵌套模块入账
+
+- 38 模块快照；NESTED 登记由 12 对齐到 15。
+
+## [v0.7.19] — 2026-11-29
+
+### chore: BOM 快照重生成——pkg / concurrency / logx 地板追平
+
+- pkg v0.62.0、concurrency v0.41.0、logx v0.13.0 入账，breakingIndex 收录三仓新版条目。
+
 ## [v0.7.18] — 2026-11-23
 
 ### chore: BOM 快照重生成——kitx→authx 改名 + 各仓地板对齐（35 模块，const Version v0.7.18）
