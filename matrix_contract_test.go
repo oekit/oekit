@@ -73,6 +73,7 @@ func TestMatrixCopyIsolation(t *testing.T) {
 	// 改写嵌套 Breaking（有则改值，无则追加——两种穿透路径都堵）
 	if len(fresh[0].Breaking) > 0 {
 		fresh[0].Breaking[0].Version = "v9.9.9"
+		fresh[0].Breaking[0].Line = "injected"
 	} else {
 		fresh[0].Breaking = append(fresh[0].Breaking,
 			Breaking{Version: "v9.9.9", Line: "injected"})
@@ -86,8 +87,8 @@ func TestMatrixCopyIsolation(t *testing.T) {
 			t.Fatalf("对副本的改写穿透到了快照（Version：%s）", m.Path)
 		}
 		for _, b := range m.Breaking {
-			if b.Version == "v9.9.9" && b.Line == "injected" {
-				t.Fatalf("对嵌套 Breaking 的追加穿透到了快照（%s）", m.Path)
+			if b.Version == "v9.9.9" || b.Line == "injected" {
+				t.Fatalf("对嵌套 Breaking 的改写穿透到了快照（%s）", m.Path)
 			}
 		}
 	}
