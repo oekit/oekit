@@ -23,10 +23,10 @@ permissions:
 jobs:
   # 伞仓（BOM）**故意不用**共享的 oekit/.github go-ci.yml：那个 workflow 带
   # 「Check go mod tidy」门禁，而本仓的 require 是**无 import 的地板**
-  # （42 个发版单元 = 41 条地板 + 伞仓自身的兼容版本快照），tidy 会把它们全部清掉。
+  # （全部登记地板 + 伞仓自身的兼容版本快照），tidy 会把它们全部清掉。
   # 本 workflow 因此只做三件本仓真正需要的事：
   #   ① 生成的 matrix.go 能编译（它是机读版本快照，坏了消费方就读不到版本）；
-  #   ② 41 个地板**真的存在于 proxy 且校验和完整**（tag 被删/被重打会红）；
+  #   ② 全部登记地板**真的存在于 proxy 且校验和完整**（tag 被删/被重打会红）；
   #   ③ go.mod 不会被任何工具悄悄改掉（tidy 清空地板的护栏）。
   bom:
     name: BOM build & floors
@@ -151,7 +151,7 @@ jobs:
         # 判据要读两样事实：
         #   ① 各仓**远端最新 tag**（走 HTTPS，不需要 clone）；
         #   ② 各仓在那个 tag 上的 **go 指令**（Go 地板 ⇒ 需要本地 clone 拿到 tag）。
-        # ⇒ 这里把 24 个模块仓克隆到 BASE 下（清单来自 matrix.py，不是手写硬编码——
+        # ⇒ 这里把 matrix.py 登记的全部根模块仓克隆到 BASE 下（清单来自 matrix.py，不是手写硬编码——
         # 旧硬编码含已删的仓，clone 404 会让 workflow 直接起不来）。
         run: |
           set -euo pipefail
