@@ -3,6 +3,36 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.7.19] — 2026-11-30
+
+- 矩阵快照更新：concurrency v0.40.0→v0.41.0、gormx v0.14.2→v0.15.3、logx v0.12.1→v0.13.0、pkg v0.60.0→v0.62.0。
+
+## [v0.7.20] — 2026-11-30
+
+- 矩阵快照更新：core v0.18.0→v0.19.0、core/transport/hertzbridge v0.1.0（新增）、tracing v0.4.9→v0.5.0、tracing/gormotel v0.1.0（新增）、tracing/redisotel v0.1.0（新增）。
+
+## [v0.7.21] — 2026-11-30
+
+- 矩阵快照更新：authx v0.14.0→v0.15.0、bootstrap v0.7.15→v0.7.16、bootstrap/nacos v0.3.25→v0.3.26、bootstrap/obs v0.2.26→v0.2.27、data v0.25.0→v0.25.1、etcdx v0.3.8→v0.4.0、gormx v0.15.3→v0.16.0、hertz v0.14.2→v0.14.3、httpx v0.14.1→v0.15.0、kitex v0.10.1→v0.10.2、middleware v0.23.1→v0.24.0、network v0.12.1→v0.13.0、nns v0.10.2→v0.11.0、nns-endpoint v0.5.2→v0.5.3、registry v0.8.4→v0.9.0。
+
+## [v0.7.22] — 2026-11-30
+
+- 快照对齐（无模块版本变化）。
+
+## [v0.7.23] — 2026-11-30
+
+- 矩阵快照更新：core/transport/hertzbridge v0.1.0→v0.1.1、hertz v0.14.3→v0.15.0、hertz/crudh v0.1.0（新增）、hertz/health/redischeck v0.1.0（新增）、hertz/validatorh v0.1.0（新增）。
+
+## [v0.7.25] — 2026-11-30
+
+> 注：v0.7.24 快照曾合入 main 但未打远端 tag（被同日 v0.7.25 顺延覆盖）。
+
+- 矩阵快照更新：authx v0.15.0→v0.16.0、bootstrap v0.7.16→v0.8.0、bootstrap/nacos v0.3.26→v0.3.27、bootstrap/obs v0.2.27→v0.2.28、concurrency v0.41.0→v0.42.0、core v0.19.0→v0.21.0、data v0.25.1→v0.25.2、etcdx v0.4.0→v0.4.1、gormx v0.16.0→v0.16.1、hertz v0.15.0→v0.17.0、hertz/crudh v0.1.0→v0.1.1、hertz/health/redischeck v0.1.0→v0.1.1、hertz/validatorh v0.1.0→v0.1.1、httpx v0.15.0→v0.16.0、k8s v0.3.3→v0.3.4、kitex v0.10.2→v0.10.4、logx v0.13.0→v0.14.0、middleware v0.24.0→v0.26.0、network v0.13.0→v0.14.0、nns v0.11.0→v0.13.0、nns-endpoint v0.5.3→v0.5.4、nns/nacos v0.1.0（新增）、pkg v0.62.0→v0.65.0、redisx v0.16.8→v0.16.9、registry v0.9.0→v0.10.0、timertask v0.5.13→v0.5.14、workflow v0.11.5→v0.11.6。
+
+## [v0.7.26] — 2026-11-30
+
+- 快照对齐（无模块版本变化）。
+
 ## [v0.7.18] — 2026-11-23
 
 ### chore: BOM 快照重生成——kitx→authx 改名 + 各仓地板对齐（35 模块，const Version v0.7.18）
