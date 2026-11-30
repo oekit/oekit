@@ -33,6 +33,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Tag 必须与快照 Version 一致
+        if: github.ref_type == 'tag'
+        # tag 决定消费者实际取到哪个版本，不能指向仍声明旧 Version 的 matrix.go。
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version=$(python3 - <<'PY'
+          import re, sys
+          text = open('matrix.go', encoding='utf-8').read()
+          match = re.search(r'(?m)^const Version = "(v[^"]+)"$', text)
+          if not match:
+              sys.exit('matrix.go 缺少可解析的 const Version')
+          print(match.group(1))
+          PY
+          )
+          if [ "$TAG" != "$version" ]; then
+            echo "::error::tag $TAG 与 matrix.go Version $version 不一致——请用 matrix-tools 生成对应版本后再打 tag"
+            exit 1
+          fi
+          echo "✓ tag $TAG 与 matrix.go Version $version 一致"
       - uses: actions/setup-go@v7
         with:
           go-version: '1.26'
