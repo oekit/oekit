@@ -67,18 +67,23 @@ func TestMatrixCopyIsolation(t *testing.T) {
 	if len(fresh) == 0 {
 		t.Fatal("Matrix() 返回空——生成器或快照损坏")
 	}
-	// 改写首个模块的标量字段
-	fresh[0].Version = "v9.9.9"
-	fresh[0].Path = "github.com/example/tampered"
-	// 改写嵌套 Breaking（有则改值，无则追加——两种穿透路径都堵）
-	if len(fresh[0].Breaking) > 0 {
-		fresh[0].Breaking[0].Version = "v9.9.9"
-		fresh[0].Breaking[0].Line = "injected"
-	} else {
-		fresh[0].Breaking = append(fresh[0].Breaking,
-			Breaking{Version: "v9.9.9", Line: "injected"})
+	// 逐一改写所有模块：只测首个模块会漏掉后续模块的浅拷贝回归；
+	// 同时覆盖 Breaking 的「有则改值 / 无则追加」两条路径。
+	for i := range fresh {
+		fresh[i].Version = "v9.9.9"
+		fresh[i].Path = "github.com/example/tampered"
+		if len(fresh[i].Breaking) > 0 {
+			fresh[i].Breaking[0].Version = "v9.9.9"
+			fresh[i].Breaking[0].Line = "injected"
+		} else {
+			fresh[i].Breaking = append(fresh[i].Breaking,
+				Breaking{Version: "v9.9.9", Line: "injected"})
+		}
 	}
 	again := Matrix()
+	if len(again) != len(fresh) {
+		t.Fatalf("Matrix() 多次调用模块数不一致：%d != %d", len(again), len(fresh))
+	}
 	for _, m := range again {
 		if m.Path == "github.com/example/tampered" {
 			t.Fatal("对副本的改写穿透到了快照（Path）")
