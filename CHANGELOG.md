@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.7.34] — 2026-12-02
+
+- chore(bom): 快照 v0.7.34——23 嵌套态入账（hertz/hertzotel + hertz/hertztracer + hertz/render + kitex/nacosgov 四单元首列）+ 今日发版地板（redisx v0.16.11 / middleware v0.27.0 / timertask v0.6.0 / kitex v0.11.0 / registry/nacos v0.3.2 / pkg v0.68.2）+ Version 常量回钩（v0.7.31-33 三 tag 脱钩 v0.7.30，第七轮审计 Lane5 P1；本版起 gen_matrix_go --version 强制对齐）+ matrix_tools_ref 钉 2cad045（matrix-tools#378 同波 artifacts 先行落地）
+
 ## [v0.7.30] — 2026-12-01
 
 - 矩阵地板随 data v0.26.1 推进（data/cache 门面壳补 pkg/cache.GetExOrGet 转发——门面跟版税漏跟，pkg v0.67.0 新增导出）；其余 41 模块地板与 v0.7.29 一致
