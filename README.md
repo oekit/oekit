@@ -36,7 +36,7 @@ oekit 是一套按能力分层的独立 Go 模块矩阵：**23 个活跃模块�
 - **就绪门与延迟注册**：`hertz.RunServer` / `kitex.RunServer`（`WithOnReady` TCP 探活）→ `bootstrap.App.Ready()` → NNS 才注册（`bootstrap/nacos` v0.3.0 起）
 - **端点弹性**：`nns-endpoint` → `httpx`（per-service 熔断 + 换实例重试）；熔断语义统一由 `concurrency/breaker` 三态状态机（closed/open/half-open + 代绑定）供给
 - **中间件一份逻辑两端跑**：`core/chain` + `core/transport` → `middleware/chainmw` → hertz 直用、kitex 经 `kitex/chainmw.ToKitex` 桥接
-- **数据访问**：`hertz/crudh` → `gormx`（泛型 CRUD Handler / 事务防丢更新）；`redisx` → `data`（缓存接口实现）
+- **数据访问**：`hertz/crudh` → `gormx`（泛型 CRUD Handler / 事务防丢更新）；`data` → `redisx`（缓存接口实现）
 - **弹性原语**：`concurrency`（滑动窗口 / 三态自适应熔断 `ErrCircuitOpen` / CPU 自适应降载）；`redisx` 内置 ratelimit（Redis 分布式限流，故障本地兜底）
 - **优雅关停**：`hertz.RunServer` / `kitex.RunServer` → `bootstrap` 组合根（就绪门 → 排空连接 → 释放资源；Manager 正身 `core/lifecycle`）
 
