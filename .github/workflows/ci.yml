@@ -268,17 +268,21 @@ jobs:
           import re,sys
           p=sys.argv[1]
           t=open(p,encoding='utf-8').read()
-          pat=re.compile(r'(github[.]com/oekit/[a-z0-9-]+) (v[0-9]+[.][0-9]+[.][0-9]+)')
-          hits=list(pat.finditer(t))
-          assert hits,'matrix.go 里找不到模块版本行'
-          # 挑第一个模块条目的 Version 字段降一档（与 go.mod 变体互斥覆盖）
-          m2=re.search(r'Version: \"v([0-9]+)[.]([0-9]+)[.]([0-9]+)\"',t)
-          assert m2,'matrix.go 里找不到 Version 字段'
-          a,b,c=int(m2.group(1)),int(m2.group(2)),int(m2.group(3))
-          new_c=c-1 if c>0 else c
-          new='Version: \"v%d.%d.%d\"'%(a,b,new_c) if new_c!=c else 'Version: \"v%d.%d.%d\"'%(a,b-1 if b>0 else b,c)
-          assert t[m2.start():m2.end()]!=new,'matrix.go 降档后未变化'
-          open(p,'w',encoding='utf-8').write(t[:m2.start()]+new+t[m2.end():])
+          # 选第一个 patch > 0 的模块条目降 patch（oekit/oekit#347/#341）：固定取
+          # 第一字段在首个模块升到 vX.0.0 后降档被夹回 0 ⇒ 改写串与原值相同 ⇒
+          # assert「降档后未变化」失败 ⇒ 自证恒红。扫描保证必能选到可降档条目。
+          cands=list(re.finditer(r'Version: \"v([0-9]+)[.]([0-9]+)[.]([0-9]+)\"',t))
+          assert cands,'matrix.go 里找不到 Version 字段'
+          pick=None
+          for m2 in cands:
+              if int(m2.group(3))>0:
+                  pick=m2
+                  break
+          assert pick,'matrix.go 里找不到 patch > 0 的 Version 字段（无法降档自证）'
+          a,b,c=int(pick.group(1)),int(pick.group(2)),int(pick.group(3))
+          new='Version: \"v%d.%d.%d\"'%(a,b,c-1)
+          assert t[pick.start():pick.end()]!=new,'matrix.go 降档后未变化'
+          open(p,'w',encoding='utf-8').write(t[:pick.start()]+new+t[pick.end():])
           print('matrix.go-only 自证用例：已改写 Version 字段')
           " "$MG"
           set +e
