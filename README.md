@@ -86,8 +86,8 @@ go get github.com/oekit/oekit@latest
 > `oekit.Versions[...]` / `len(oekit.Matrix)` 会编译不过，改为 `oekit.Versions()[...]` /
 > `len(oekit.Matrix())`。原因是旧的导出可变 map 无锁读取，实测并发下 `go run -race` 报
 > DATA RACE，并可能触发不可 recover 的 `fatal error: concurrent map read and map write`。`go get github.com/oekit/oekit@latest`
-会把下游已用的 oekit 模块统一抬到快照口径（MVS 地板），不会静默落到互不兼容的旧组合；
-不需要整组对齐就按需 `go get` 各模块，本包零强制。
+> 会把下游已用的 oekit 模块统一抬到快照口径（MVS 地板），不会静默落到互不兼容的旧组合；
+> 不需要整组对齐就按需 `go get` 各模块，本包零强制。
 
 - 快照由 `matrix-tools/scripts/gen_matrix_go.py` 从各仓**远端 tag** 生成，口径与
   [versions.json](https://oekit.github.io/versions.json) 同源；矩阵版本变化后重跑生成并打新 tag（audit 有新鲜度门禁）
