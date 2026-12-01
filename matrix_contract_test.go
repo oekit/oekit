@@ -112,9 +112,10 @@ func TestMatrixCopyIsolation(t *testing.T) {
 	}
 }
 
-// TestMatrixCopyIsolationConcurrent 契约二并发变体（oekit/oekit#336）：多个
-// goroutine 同时改写**各自的** Matrix() 副本，主 goroutine 反复读新副本比对
-// 快照基准——隔离若失效（共享底层数组），-race 与哨兵比对双通道都会红。
+// TestMatrixCopyIsolationConcurrent 契约二并发变体（oekit/oekit#336/#328）：
+// 多个 goroutine 同时调 Matrix() / Versions() / BreakingOf() 并改写**各自的**
+// 副本——v0.2.0 事故形态（多个消费方并发使用返回值）只有真的并发读写才会被
+// -race 抓到；收口后主 goroutine 重读快照比对基准，哨兵未穿透 + race 双通道。
 // CI 的 go test -race 档即本用例的主战场。
 func TestMatrixCopyIsolationConcurrent(t *testing.T) {
 	base := Matrix()
@@ -132,6 +133,12 @@ func TestMatrixCopyIsolationConcurrent(t *testing.T) {
 					mut[i].Version = "v9.9.9"
 					for j := range mut[i].Breaking {
 						mut[i].Breaking[j].Line = "injected"
+					}
+					// BreakingOf 并发改写各自的副本（#328——三个公开读 API
+					// 都要进并发战场，漏一个就留一条共享底层的回归通道）
+					bl := BreakingOf(mut[i].Path)
+					for j := range bl {
+						bl[j].Line = "injected"
 					}
 				}
 				vs := Versions()
@@ -162,6 +169,16 @@ func TestMatrixCopyIsolationConcurrent(t *testing.T) {
 		for j, b := range m.Breaking {
 			if b.Version != orig.Breaking[j].Version || b.Line != orig.Breaking[j].Line {
 				t.Fatalf("并发改写穿透到了快照（%s[%d]）", m.Path, j)
+			}
+		}
+		// BreakingOf 收口后重读：并发改写的副本不得穿透（#328）
+		bl := BreakingOf(m.Path)
+		if len(bl) != len(orig.Breaking) {
+			t.Fatalf("并发改写穿透到了快照（BreakingOf(%s) 长度 %d ≠ 基准 %d）", m.Path, len(bl), len(orig.Breaking))
+		}
+		for j, b := range bl {
+			if b.Version != orig.Breaking[j].Version || b.Line != orig.Breaking[j].Line {
+				t.Fatalf("并发改写穿透到了快照（BreakingOf(%s)[%d]）", m.Path, j)
 			}
 		}
 	}
@@ -246,6 +263,8 @@ func TestBreakingModulesOrderAndUnknown(t *testing.T) {
 	}
 }
 
+// TestMatrixBreakingContentConsistency 契约五（oekit/oekit#326 补号）：
+// BreakingOf 与 Matrix().Breaking 的 breaking 内容一致。
 func TestMatrixBreakingContentConsistency(t *testing.T) {
 	// slices.Equal 统一 nil/空切片，只比较 breaking 内容而不混入表示差异。
 	for _, m := range Matrix() {
@@ -266,6 +285,12 @@ func TestMatrixBreakingContentConsistency(t *testing.T) {
 func TestBreakingOfKnownModuleIsEmptyNotNil(t *testing.T) {
 	for _, m := range Matrix() {
 		got := BreakingOf(m.Path)
+		// 独立断言（oekit/oekit#321）：契约要求**已知模块**非 nil——若只比
+		// BreakingOf 与 Matrix().Breaking 的 nil 性一致性，生成器把两者同时
+		// 退化为 nil 时断言仍绿，「未收录=nil」的判别契约就静默失效。
+		if got == nil {
+			t.Errorf("已知模块 %q 的 BreakingOf 返回 nil；契约要求非 nil 空切片", m.Path)
+		}
 		if (got == nil) != (m.Breaking == nil) {
 			t.Errorf("BreakingOf(%q) 的 nil 语义与 Matrix().Breaking 不一致：got=%v want=%v",
 				m.Path, got == nil, m.Breaking == nil)
@@ -276,8 +301,8 @@ func TestBreakingOfKnownModuleIsEmptyNotNil(t *testing.T) {
 	}
 }
 
-// TestBreakingModulesCopyIsolation：BreakingModules() 副本隔离（**全元素**改写，
-// #340——旧写法只改 [0]）。
+// TestBreakingModulesCopyIsolation 契约七（oekit/oekit#326 补号）：
+// BreakingModules() 副本隔离（**全元素**改写，#340——旧写法只改 [0]）。
 func TestBreakingModulesCopyIsolation(t *testing.T) {
 	first := BreakingModules()
 	if len(first) == 0 {
@@ -298,9 +323,9 @@ func TestBreakingModulesCopyIsolation(t *testing.T) {
 	}
 }
 
-// TestMatrixMetadataFields 契约五（oekit/oekit#339/#345）：模块元数据字段
-// （Repo/Go/Breaking.Version/Breaking.Line）必须非空且形状合法——生成器回归
-// （字段漏填/错位）在此处红，而不是静默流进 BOM 快照。
+// TestMatrixMetadataFields 附（非编号契约，oekit/oekit#339/#345；#326 厘定）：
+// 模块元数据字段（Repo/Go/Breaking.Version/Breaking.Line）必须非空且形状合法
+// ——生成器回归（字段漏填/错位）在此处红，而不是静默流进 BOM 快照。
 func TestMatrixMetadataFields(t *testing.T) {
 	goRe := regexp.MustCompile(`^[0-9]+\.[0-9]+(\.[0-9]+)?$`)
 	verRe := regexp.MustCompile(`^(?:[A-Za-z0-9_.\-/]+/)?v[0-9]+\.[0-9]+\.[0-9]+`) // 嵌套 tag 形态（可多层路径 sub/sub/vX.Y.Z）合法 // 嵌套 tag 形态 sub/vX.Y.Z 合法
