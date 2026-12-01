@@ -13,6 +13,7 @@ package oekit
 import (
 	"reflect"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -29,8 +30,17 @@ func TestMatrixVersionsConsistency(t *testing.T) {
 	versions := Versions()
 	matrixPaths := make(map[string]struct{}, len(mods))
 	for _, m := range mods {
-		if m.Path == "" || m.Version == "" {
-			t.Fatalf("模块声明缺 Path/Version：%+v", m)
+		if m.Path == "" || m.Version == "" || m.Repo == "" || m.Go == "" {
+			t.Fatalf("模块声明缺 Path/Version/Repo/Go：%+v", m)
+		}
+		repoPrefix := "github.com/oekit/" + m.Repo
+		if m.Path != repoPrefix && !strings.HasPrefix(m.Path, repoPrefix+"/") {
+			t.Errorf("Matrix() 的 Repo %q 与 Path %q 不匹配", m.Repo, m.Path)
+		}
+		for _, b := range m.Breaking {
+			if b.Version == "" || b.Line == "" {
+				t.Errorf("Matrix() 模块 %q 含空 Breaking 字段：%+v", m.Path, b)
+			}
 		}
 		if _, exists := matrixPaths[m.Path]; exists {
 			t.Errorf("Matrix() 含重复模块路径 %q", m.Path)
