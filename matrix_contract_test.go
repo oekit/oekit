@@ -166,10 +166,6 @@ func TestBreakingModulesOrderAndUnknown(t *testing.T) {
 	}
 }
 
-// 防御 reflect 未使用时的编译错误（copy-isolation 用 reflect.DeepEqual 的场
-// 景在顺序测试里；此处显式引用以防 import 被误删后测试仍编译通过的错误安全感）。
-var _ = reflect.DeepEqual
-
 func TestMatrixBreakingContentConsistency(t *testing.T) {
 	// slices.Equal 统一 nil/空切片，只比较 breaking 内容而不混入表示差异。
 	for _, m := range Matrix() {
