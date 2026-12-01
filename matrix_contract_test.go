@@ -190,6 +190,9 @@ func TestMatrixBreakingContentConsistency(t *testing.T) {
 func TestBreakingOfKnownModuleIsEmptyNotNil(t *testing.T) {
 	for _, m := range Matrix() {
 		got := BreakingOf(m.Path)
+		if got == nil {
+			t.Errorf("已知模块 %q 的 BreakingOf 返回 nil；契约要求非 nil 空切片", m.Path)
+		}
 		if (got == nil) != (m.Breaking == nil) {
 			t.Errorf("BreakingOf(%q) 的 nil 语义与 Matrix().Breaking 不一致：got=%v want=%v",
 				m.Path, got == nil, m.Breaking == nil)
