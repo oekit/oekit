@@ -179,6 +179,13 @@ jobs:
             echo "::error::data/matrix_tools_ref 为空——必须显式声明 matrix-tools 源状态，不能隐式退回 main"
             exit 1
           fi
+          # 格式断言（oekit/oekit#325）：声明值必须是 40 位小写十六进制提交 SHA。
+          # 只查非空挡不住 main / v0.7.30 / 短 SHA 等可变 ref——分支/tag 会移动，
+          # 「声明值 = 不可变提交 SHA」的约定退化为摆设 ⇒ 入口 fail-closed。
+          if ! printf '%s\n' "$ref" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error::data/matrix_tools_ref 必须是 40 位小写十六进制提交 SHA（当前：$ref）——分支/tag 会移动，不能作为源状态声明"
+            exit 1
+          fi
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         with:
