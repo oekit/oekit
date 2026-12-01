@@ -3,7 +3,7 @@ package oekit
 // BOM 快照公开 API 的回归测试（oekit/oekit#249）。
 //
 // 为什么要有这套测试：matrix.go 是**生成产物**，gen_matrix_go.py 后续重排/
-// 重构快照结构时，公开 API 的三条契约没有自动化护栏就会静默腐烂——
+// 重构快照结构时，公开 API 的七条契约没有自动化护栏就会静默腐烂——
 // v0.2.0 曾因导出可变 map/slice 导致消费方并发读写 race 与不可恢复崩溃。
 //
 // 纪律：只依赖公开 API（Matrix/Versions/VersionOf/BreakingOf/HasBreaking/
@@ -170,6 +170,7 @@ func TestBreakingModulesOrderAndUnknown(t *testing.T) {
 // 景在顺序测试里；此处显式引用以防 import 被误删后测试仍编译通过的错误安全感）。
 var _ = reflect.DeepEqual
 
+// TestMatrixBreakingContentConsistency 契约五：BreakingOf 与 Matrix().Breaking 内容一致。
 func TestMatrixBreakingContentConsistency(t *testing.T) {
 	// slices.Equal 统一 nil/空切片，只比较 breaking 内容而不混入表示差异。
 	for _, m := range Matrix() {
@@ -179,7 +180,7 @@ func TestMatrixBreakingContentConsistency(t *testing.T) {
 	}
 }
 
-// TestBreakingOfKnownModuleIsEmptyNotNil 契约四：BreakingOf 必须能区分
+// TestBreakingOfKnownModuleIsEmptyNotNil 契约六：BreakingOf 必须能区分
 // 「已知但没有 breaking 记录」（返回**非 nil 的空切片**）与「未收录模块」（返回 nil）。
 //
 // 背景（oekit/oekit#287）：旧实现只读稀疏的 breakingSnapshot ⇒ 两者都返回 nil
@@ -200,6 +201,7 @@ func TestBreakingOfKnownModuleIsEmptyNotNil(t *testing.T) {
 	}
 }
 
+// TestBreakingModulesCopyIsolation 契约七：BreakingModules() 的副本隔离。
 func TestBreakingModulesCopyIsolation(t *testing.T) {
 	first := BreakingModules()
 	if len(first) == 0 {
