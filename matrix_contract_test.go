@@ -3,8 +3,18 @@ package oekit
 // BOM 快照公开 API 的回归测试（oekit/oekit#249）。
 //
 // 为什么要有这套测试：matrix.go 是**生成产物**，gen_matrix_go.py 后续重排/
-// 重构快照结构时，公开 API 的三条契约没有自动化护栏就会静默腐烂——
+// 重构快照结构时，公开 API 的契约没有自动化护栏就会静默腐烂——
 // v0.2.0 曾因导出可变 map/slice 导致消费方并发读写 race 与不可恢复崩溃。
+//
+// 七条契约（oekit/oekit#334 对齐编号）：
+//   一 TestMatrixVersionsConsistency          三套索引互相一致；
+//   二 TestMatrixCopyIsolation(+Concurrent)   Matrix 副本隔离（全元素/并发）；
+//   三 TestVersionsCopyIsolation              Versions/BreakingOf 副本隔离；
+//   四 TestBreakingModulesOrderAndUnknown     BreakingModules 序与未知语义；
+//   五 TestMatrixBreakingContentConsistency   BreakingOf 与 Matrix.Breaking 内容一致；
+//   六 TestBreakingOfKnownModuleIsEmptyNotNil 已知无记录=非 nil 空、未收录=nil；
+//   七 TestBreakingModulesCopyIsolation       BreakingModules 副本隔离；
+//   附 TestMatrixMetadataFields               元数据字段形状（#339/#345）。
 //
 // 纪律：只依赖公开 API（Matrix/Versions/VersionOf/BreakingOf/HasBreaking/
 // BreakingModules），**不硬编码**模块数量或具体版本——快照随发版持续演进，
@@ -12,7 +22,9 @@ package oekit
 
 import (
 	"reflect"
+	"regexp"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -62,33 +74,94 @@ func TestMatrixVersionsConsistency(t *testing.T) {
 
 // TestMatrixCopyIsolation 契约二：Matrix() 的副本隔离（含嵌套 Breaking）。
 // 消费方改写返回值**不得**穿透到快照——v0.2.0 的 race 事故即源于此。
+//
+// 覆盖面（oekit/oekit#340/#335/#346）：**全模块 × 全元素**——旧写法只改
+// fresh[0] 与 Breaking[0]，copyBreaking 若对「非首元素/尾部元素」共享底层数
+// 数组则漏检；追加路径（append 到已有切片）同样覆盖。
 func TestMatrixCopyIsolation(t *testing.T) {
 	fresh := Matrix()
 	if len(fresh) == 0 {
 		t.Fatal("Matrix() 返回空——生成器或快照损坏")
 	}
-	// 改写首个模块的标量字段
-	fresh[0].Version = "v9.9.9"
-	fresh[0].Path = "github.com/example/tampered"
-	// 改写嵌套 Breaking（有则改值，无则追加——两种穿透路径都堵）
-	if len(fresh[0].Breaking) > 0 {
-		fresh[0].Breaking[0].Version = "v9.9.9"
-		fresh[0].Breaking[0].Line = "injected"
-	} else {
-		fresh[0].Breaking = append(fresh[0].Breaking,
+	// 全模块标量字段：逐模块写带下标的哨兵
+	for i := range fresh {
+		fresh[i].Version = "v9.9.9"
+		fresh[i].Path = "github.com/example/tampered"
+		// 嵌套 Breaking：已有元素逐个改写（两字段都写），再 append 一条——
+		// 「改写穿透」与「append 穿透」两条路径都堵
+		for j := range fresh[i].Breaking {
+			fresh[i].Breaking[j].Version = "v9.9.9"
+			fresh[i].Breaking[j].Line = "injected"
+		}
+		fresh[i].Breaking = append(fresh[i].Breaking,
 			Breaking{Version: "v9.9.9", Line: "injected"})
 	}
 	again := Matrix()
 	for _, m := range again {
 		if m.Path == "github.com/example/tampered" {
-			t.Fatal("对副本的改写穿透到了快照（Path）")
+			t.Fatalf("对副本的改写穿透到了快照（Path：%s）", m.Path)
 		}
 		if m.Version == "v9.9.9" {
 			t.Fatalf("对副本的改写穿透到了快照（Version：%s）", m.Path)
 		}
-		for _, b := range m.Breaking {
+		for j, b := range m.Breaking {
 			if b.Version == "v9.9.9" || b.Line == "injected" {
-				t.Fatalf("对嵌套 Breaking 的改写穿透到了快照（%s）", m.Path)
+				t.Fatalf("对嵌套 Breaking 的改写/追加穿透到了快照（%s[%d]）", m.Path, j)
+			}
+		}
+	}
+}
+
+// TestMatrixCopyIsolationConcurrent 契约二并发变体（oekit/oekit#336）：多个
+// goroutine 同时改写**各自的** Matrix() 副本，主 goroutine 反复读新副本比对
+// 快照基准——隔离若失效（共享底层数组），-race 与哨兵比对双通道都会红。
+// CI 的 go test -race 档即本用例的主战场。
+func TestMatrixCopyIsolationConcurrent(t *testing.T) {
+	base := Matrix()
+	if len(base) == 0 {
+		t.Fatal("Matrix() 返回空——生成器或快照损坏")
+	}
+	const workers = 8
+	done := make(chan struct{})
+	for w := 0; w < workers; w++ {
+		go func() {
+			defer func() { done <- struct{}{} }()
+			for round := 0; round < 50; round++ {
+				mut := Matrix()
+				for i := range mut {
+					mut[i].Version = "v9.9.9"
+					for j := range mut[i].Breaking {
+						mut[i].Breaking[j].Line = "injected"
+					}
+				}
+				vs := Versions()
+				for k := range vs {
+					vs[k] = "v9.9.9"
+				}
+			}
+		}()
+	}
+	for w := 0; w < workers; w++ {
+		<-done
+	}
+	// 并发改写结束后，快照基准必须与初始完全一致（内容与 nil 性）
+	for _, m := range Matrix() {
+		var orig *Module
+		for i := range base {
+			if base[i].Path == m.Path {
+				orig = &base[i]
+				break
+			}
+		}
+		if orig == nil {
+			t.Fatalf("快照基准缺 %s", m.Path)
+		}
+		if m.Version != orig.Version || len(m.Breaking) != len(orig.Breaking) {
+			t.Fatalf("并发改写穿透到了快照（%s）", m.Path)
+		}
+		for j, b := range m.Breaking {
+			if b.Version != orig.Breaking[j].Version || b.Line != orig.Breaking[j].Line {
+				t.Fatalf("并发改写穿透到了快照（%s[%d]）", m.Path, j)
 			}
 		}
 	}
@@ -113,15 +186,22 @@ func TestVersionsCopyIsolation(t *testing.T) {
 			t.Fatalf("对 Versions 副本的改写穿透到了快照（%s）", k)
 		}
 	}
-	// BreakingOf 副本隔离：有 Breaking 的模块，改写返回切片不得穿透
+	// BreakingOf 副本隔离：**全元素**改写（#340——旧写法只改 [0]，尾部元素
+	// 共享底层数组的故障形态漏检）
 	for _, m := range Matrix() {
 		list := BreakingOf(m.Path)
 		if len(list) == 0 {
 			continue
 		}
-		list[0].Version = "v9.9.9"
-		if again2 := BreakingOf(m.Path); again2[0].Version == "v9.9.9" {
-			t.Fatalf("BreakingOf(%q) 返回的切片与快照共享底层数组——副本隔离失效", m.Path)
+		for j := range list {
+			list[j].Version = "v9.9.9"
+			list[j].Line = "injected"
+		}
+		again2 := BreakingOf(m.Path)
+		for j, b := range again2 {
+			if b.Version == "v9.9.9" || b.Line == "injected" {
+				t.Fatalf("BreakingOf(%q) 返回的切片与快照共享底层数组（[%d]）——副本隔离失效", m.Path, j)
+			}
 		}
 	}
 }
@@ -166,10 +246,6 @@ func TestBreakingModulesOrderAndUnknown(t *testing.T) {
 	}
 }
 
-// 防御 reflect 未使用时的编译错误（copy-isolation 用 reflect.DeepEqual 的场
-// 景在顺序测试里；此处显式引用以防 import 被误删后测试仍编译通过的错误安全感）。
-var _ = reflect.DeepEqual
-
 func TestMatrixBreakingContentConsistency(t *testing.T) {
 	// slices.Equal 统一 nil/空切片，只比较 breaking 内容而不混入表示差异。
 	for _, m := range Matrix() {
@@ -179,7 +255,7 @@ func TestMatrixBreakingContentConsistency(t *testing.T) {
 	}
 }
 
-// TestBreakingOfKnownModuleIsEmptyNotNil 契约四：BreakingOf 必须能区分
+// TestBreakingOfKnownModuleIsEmptyNotNil 契约六：BreakingOf 必须能区分
 // 「已知但没有 breaking 记录」（返回**非 nil 的空切片**）与「未收录模块」（返回 nil）。
 //
 // 背景（oekit/oekit#287）：旧实现只读稀疏的 breakingSnapshot ⇒ 两者都返回 nil
@@ -200,18 +276,56 @@ func TestBreakingOfKnownModuleIsEmptyNotNil(t *testing.T) {
 	}
 }
 
+// TestBreakingModulesCopyIsolation：BreakingModules() 副本隔离（**全元素**改写，
+// #340——旧写法只改 [0]）。
 func TestBreakingModulesCopyIsolation(t *testing.T) {
 	first := BreakingModules()
 	if len(first) == 0 {
 		t.Fatal("BreakingModules() 返回空——快照损坏")
 	}
-	want := first[0]
-	first[0] = "github.com/example/tampered"
-	again := BreakingModules()
-	if len(again) == 0 {
-		t.Fatal("对 BreakingModules 副本的改写穿透到了快照")
+	want := append([]string{}, first...)
+	for i := range first {
+		first[i] = "github.com/example/tampered"
 	}
-	if again[0] != want {
-		t.Fatalf("BreakingModules() 返回的切片与快照共享底层数组——副本隔离失效")
+	again := BreakingModules()
+	if len(again) != len(want) {
+		t.Fatal("对 BreakingModules 副本的改写穿透到了快照（长度变化）")
+	}
+	for i := range want {
+		if again[i] != want[i] {
+			t.Fatalf("BreakingModules() 返回的切片与快照共享底层数组（[%d]）——副本隔离失效", i)
+		}
+	}
+}
+
+// TestMatrixMetadataFields 契约五（oekit/oekit#339/#345）：模块元数据字段
+// （Repo/Go/Breaking.Version/Breaking.Line）必须非空且形状合法——生成器回归
+// （字段漏填/错位）在此处红，而不是静默流进 BOM 快照。
+func TestMatrixMetadataFields(t *testing.T) {
+	goRe := regexp.MustCompile(`^[0-9]+\.[0-9]+(\.[0-9]+)?$`)
+	verRe := regexp.MustCompile(`^(?:[A-Za-z0-9_.\-/]+/)?v[0-9]+\.[0-9]+\.[0-9]+`) // 嵌套 tag 形态（可多层路径 sub/sub/vX.Y.Z）合法 // 嵌套 tag 形态 sub/vX.Y.Z 合法
+	for _, m := range Matrix() {
+		if m.Repo == "" {
+			t.Errorf("%s: Repo 为空", m.Path)
+		}
+		// Repo 必须是 Path 的宿主仓短名：Path 以 github.com/oekit/<Repo> 开头
+		wantPrefix := "github.com/oekit/" + m.Repo
+		if !strings.HasPrefix(m.Path, wantPrefix) {
+			t.Errorf("%s: Repo=%q 与 Path 前缀 %q 不一致", m.Path, m.Repo, wantPrefix)
+		}
+		if !goRe.MatchString(m.Go) {
+			t.Errorf("%s: Go=%q 形状非法（want 1.26 / 1.26.0 形态）", m.Path, m.Go)
+		}
+		if !verRe.MatchString(m.Version) {
+			t.Errorf("%s: Version=%q 形状非法", m.Path, m.Version)
+		}
+		for j, b := range m.Breaking {
+			if !verRe.MatchString(b.Version) {
+				t.Errorf("%s.Breaking[%d].Version=%q 形状非法", m.Path, j, b.Version)
+			}
+			if b.Line == "" {
+				t.Errorf("%s.Breaking[%d].Line 为空", m.Path, j)
+			}
+		}
 	}
 }

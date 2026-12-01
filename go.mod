@@ -20,7 +20,7 @@ require (
 	github.com/oekit/hertz/validatorh v0.1.1
 	github.com/oekit/httpx v0.16.1
 	github.com/oekit/k8s v0.3.4
-	github.com/oekit/kitex v0.10.5
+	github.com/oekit/kitex v0.10.6
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.0
 	github.com/oekit/kitex/istio v0.7.0
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.17
@@ -38,7 +38,7 @@ require (
 	github.com/oekit/pkg v0.67.0
 	github.com/oekit/redisx v0.16.10
 	github.com/oekit/registry v0.11.1
-	github.com/oekit/registry/nacos v0.3.0
+	github.com/oekit/registry/nacos v0.3.2
 	github.com/oekit/registry/nacosimpl v0.3.1
 	github.com/oekit/timertask v0.5.15
 	github.com/oekit/timertask/redis v0.2.22
