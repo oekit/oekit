@@ -122,9 +122,12 @@ jobs:
       - name: 地板数量护栏
         # 期望值同样**从 matrix.go 推导**（见上一处的理由）：地板数 = 登记表条目数。
         # 少一个说明生成器或登记表出问题了。
+        # grep 读不到文件时 `|| true` 会把输出吞成空串，`[ "" -ne "" ]` 只报
+        # 整数表达式错误、不退出 ⇒ 护栏 fail-open；这里改为 set -e + 不兜底。
         run: |
-          expect=$(grep -cE '^	{Path: "github.com/oekit/' matrix.go || true)
-          n=$(grep -cE '^\s+github\.com/oekit/' go.mod || true)
+          set -euo pipefail
+          expect=$(grep -cE '^	{Path: "github.com/oekit/' matrix.go)
+          n=$(grep -cE '^\s+github\.com/oekit/' go.mod)
           echo "go.mod 里的 oekit 地板：$n（登记表推导的期望值：$expect）"
           if [ "$n" -ne "$expect" ]; then
             echo "::error::地板数量应为 $expect（= matrix.go 登记的发版单元数；伞仓自身不在自己的 require 里），实际 $n"
