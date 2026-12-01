@@ -34,11 +34,11 @@ require (
 	github.com/oekit/logx/kitexlog v0.1.12
 	github.com/oekit/logx/sink v0.1.2
 	github.com/oekit/metrics v0.4.3
-	github.com/oekit/middleware v0.27.0
+	github.com/oekit/middleware v0.27.1
 	github.com/oekit/network v0.14.1
-	github.com/oekit/nns v0.13.1
+	github.com/oekit/nns v0.14.0
 	github.com/oekit/nns-endpoint v0.5.5
-	github.com/oekit/nns/nacos v0.1.0
+	github.com/oekit/nns/nacos v0.2.0
 	github.com/oekit/pkg v0.68.2
 	github.com/oekit/redisx v0.16.11
 	github.com/oekit/registry v0.11.1

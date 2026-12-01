@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.7.36] — 2026-12-02
+
+- chore(bom): 快照 v0.7.36——nns v0.14.0（RegisterCore 下探 BREAKING 入 breakingIndex）/ nns-nacos v0.2.0（ProviderFunc 升格）/ middleware v0.27.1 / tracing v0.5.1 / timertask v0.6.2 地板入账 + README pkg 子包计数 38→39 合 1（besteffort）；Version 常量 --version 强制对齐
+
 ## [v0.7.35] — 2026-12-02
 
 - chore(bom): 快照 v0.7.35——并行 tag 波入账（tracing v0.5.1、timertask v0.6.2 + redis v0.2.25、bootstrap v0.6.15、workflow v0.3.15 线）；Breaking 索引随 #386 生成器五类数据质量门重生成（否定语/tag 对账/归属/镜像/首发版——240→217 条，oekit/oekit#330/#331/#332/#342/#343）；Version 常量 --version v0.7.35 强制对齐
