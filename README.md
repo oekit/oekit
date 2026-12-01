@@ -91,7 +91,7 @@ go get github.com/oekit/oekit@latest
 
 - 快照由 `matrix-tools/scripts/gen_matrix_go.py` 从各仓**远端 tag** 生成，口径与
   [versions.json](https://oekit.github.io/versions.json) 同源；矩阵版本变化后重跑生成并打新 tag（audit 有新鲜度门禁）
-- 每个模块的 GitHub Release（notes = 同版本 CHANGELOG 小节 + 该 tag go.mod 的矩阵依赖地板）
+- GitHub Release（notes 为同版本 CHANGELOG 小节；本仓 BOM Release 另附该 tag go.mod 的矩阵依赖地板）
   见各仓 Releases 页；`releases/latest` 全矩阵可解析
 - 本仓 go.mod 的 require 是无 import 的地板，**勿在此仓跑 `go mod tidy`**（会清掉；误跑后重跑生成器即恢复）
 
