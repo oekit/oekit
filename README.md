@@ -103,7 +103,7 @@ go get github.com/oekit/oekit@latest
 
 ## 兼容性
 
-| 旧路径（重定向仍可用） | 新路径 |
+| 旧路径（重定向或迁移） | 新路径 |
 |---|---|
 | `git.enjoye.top/enjoydream/ekit/…`（ekit 单体，冻结维护） | `github.com/oekit/…` |
 | `github.com/yi-nology/ekit-…` | `github.com/oekit/…` |
@@ -112,8 +112,8 @@ go get github.com/oekit/oekit@latest
 | `github.com/oekit/istio` | `github.com/oekit/kitex/istio`（v0.5.0 起，微库已收编） |
 | `github.com/oekit/handler/xxx` | `github.com/oekit/hertz/xxx`（v0.5.0 起，微库已收编） |
 | `github.com/oekit/<旧微库>`（stringx/slicex/validator 等已删仓） | `github.com/oekit/pkg/xxx`（微库并入 pkg；uidgen/validator 又于 pkg v0.10.0 拆至 oekit/authx，原 kitx） |
-| `github.com/oekit/pkg/collectionx` | `github.com/oekit/pkg/container`（pkg v0.9.0 收编） |
-| `github.com/oekit/logx/shutdown` | `github.com/oekit/core/lifecycle`（别名已弃用） |
+| `github.com/oekit/pkg/collectionx` | `github.com/oekit/pkg/container`（pkg v0.9.0 收编；旧包已删除，需改 import） |
+| `github.com/oekit/logx/shutdown` | `github.com/oekit/core/lifecycle`（logx v0.5.0 起旧包已删除，需改 import） |
 | `<mod>/<mod>` 双层路径（registry/nns/workflow/kitex/middleware/hertz） | `github.com/oekit/<mod>`（模块根，2026-10-17 收平） |
 
 ## License
