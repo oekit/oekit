@@ -11,7 +11,7 @@ require (
 	github.com/oekit/concurrency v0.43.0
 	github.com/oekit/core v0.21.0
 	github.com/oekit/core/transport/hertzbridge v0.1.1
-	github.com/oekit/data v0.26.0
+	github.com/oekit/data v0.26.1
 	github.com/oekit/etcdx v0.4.2
 	github.com/oekit/gormx v0.16.1
 	github.com/oekit/hertz v0.18.1
