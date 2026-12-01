@@ -115,8 +115,8 @@ go get github.com/oekit/oekit@latest
 | `github.com/oekit/pkg/uidgen`、`github.com/oekit/pkg/validator`（pkg v0.10.0 拆出新仓 **kitx**——拆出时名为 kitx，并非今日的 authx） | `github.com/oekit/kitx/uidgen`、`github.com/oekit/kitx/validator`（kitx 时代，v0.14.0 起仓更名 authx） |
 | `github.com/oekit/kitx/uidgen`、`github.com/oekit/kitx/validator`（kitx 旧路径，冻结于 v0.13.0） | `github.com/oekit/authx/uidgen`、`github.com/oekit/authx/validator`（v0.14.0 起，kitx 更名 authx） |
 | `github.com/oekit/<旧微库>`（stringx/slicex 等已删仓） | `github.com/oekit/pkg/xxx`（微库并入 pkg；uidgen/validator 于 pkg v0.10.0 拆出，见上两行 kitx→authx 迁移） |
-| `github.com/oekit/pkg/collectionx` | `github.com/oekit/pkg/container`（pkg v0.9.0 收编） |
-| `github.com/oekit/logx/shutdown` | `github.com/oekit/core/lifecycle`（别名已弃用） |
+| `github.com/oekit/pkg/collectionx` | `github.com/oekit/pkg/container`（pkg v0.9.0 收编；旧包已删除，需改 import） |
+| `github.com/oekit/logx/shutdown` | `github.com/oekit/core/lifecycle`（logx v0.5.0 起旧包已删除，需改 import） |
 | `<mod>/<mod>` 双层路径（registry/nns/workflow/kitex/middleware/hertz） | `github.com/oekit/<mod>`（模块根，2026-10-17 收平） |
 
 ## License
