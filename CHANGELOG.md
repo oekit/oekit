@@ -3,7 +3,9 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
-## [v0.7.28] — 2026-12-01
+## [v0.7.29] — 2026-12-01
+
+> **v0.7.28 是空壳 tag**（02:32Z 打出时地板尚未对齐）：其 matrix.go 钉 pkg v0.65.0 / authx v0.16.0 / bootstrap v0.8.0 等**上一轮**地板，且快照 CHANGELOG 无 v0.7.28 段（版本节在其后才合入 #302）⇒ `go get oekit/oekit@v0.7.28` 拉不到本波任何新版本。tag 不可重推（重推 = 代理/sumdb 集体中毒），故本版以 **v0.7.29** 重发正确快照，内容与 v0.7.28 段描述一致。
 
 - 2026-12-01 六路审计收编波的全矩阵快照（42 模块）：pkg v0.67.0（ValueOnlyFrom 退役/GetExOrGet/ValidateGlob/ReleaseTimeout/DefaultNullTTL）、concurrency v0.43.0（DelayHint 契约裁决/IdempotentMethod）、registry v0.11.1+nacos v0.3.0+nacosimpl v0.3.1（CloneInstances/BridgeHooks 单源）、bootstrap v0.9.0（RunServerCore 骨架，hertz v0.18.1+crudh v0.1.1/kitex v0.10.5 消费）、data v0.26.0（BloomChecker 签名 BREAKING+GetExOrGet 消费）、authx v0.17.0（Snowflake 时钟缝）、network v0.14.1（conn 退避单源）、redisx v0.16.10（bucketCache epoch）、httpx v0.16.1、nns v0.13.1、nns-endpoint v0.5.5、middleware v0.26.1、etcdx v0.4.2
 
