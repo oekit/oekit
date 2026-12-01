@@ -3,6 +3,12 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.7.35] — 2026-12-02
+
+- 真相源对齐 2026-12-02 上游发版面：matrix-tools 嵌套模块登记表 19→23（补 hertz/render、hertz/hertzotel、hertz/hertztracer、kitex/nacosgov 四个治理拆分出的嵌套模块），pkg 子包口径 38→39 合 1（besteffort 已落地）
+- matrix_tools_ref 钉真相源提交 4a3a10c（源合并后由后续 PR 改指 main）
+- 46 模块地板与 v0.7.34 一致（本次为口径与文档对齐，地板零变化）
+
 ## [v0.7.30] — 2026-12-01
 
 - 矩阵地板随 data v0.26.1 推进（data/cache 门面壳补 pkg/cache.GetExOrGet 转发——门面跟版税漏跟，pkg v0.67.0 新增导出）；其余 41 模块地板与 v0.7.29 一致
