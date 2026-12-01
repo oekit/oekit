@@ -111,7 +111,8 @@ go get github.com/oekit/oekit@latest
 | `github.com/oekit/gorm` | `github.com/oekit/gormx`（v0.3.0 起） |
 | `github.com/oekit/istio` | `github.com/oekit/kitex/istio`（v0.5.0 起，微库已收编） |
 | `github.com/oekit/handler/xxx` | `github.com/oekit/hertz/xxx`（v0.5.0 起，微库已收编） |
-| `github.com/oekit/<旧微库>`（stringx/slicex/validator 等已删仓） | `github.com/oekit/pkg/xxx`（微库并入 pkg；uidgen/validator 又于 pkg v0.10.0 拆至 oekit/authx，原 kitx） |
+| `github.com/oekit/<旧微库>`（stringx/slicex/validator 等已删仓） | `github.com/oekit/pkg/xxx`（微库并入 pkg；uidgen/validator 于 pkg v0.10.0 拆至 kitx，kitx 于 v0.14.0 更名 authx） |
+| `github.com/oekit/kitx` | `github.com/oekit/authx`（v0.14.0 更名；旧路径冻结在 v0.13.0） |
 | `github.com/oekit/pkg/collectionx` | `github.com/oekit/pkg/container`（pkg v0.9.0 收编） |
 | `github.com/oekit/logx/shutdown` | `github.com/oekit/core/lifecycle`（别名已弃用） |
 | `<mod>/<mod>` 双层路径（registry/nns/workflow/kitex/middleware/hertz） | `github.com/oekit/<mod>`（模块根，2026-10-17 收平） |
