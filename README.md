@@ -103,7 +103,7 @@ go get github.com/oekit/oekit@latest
 
 ## 兼容性
 
-| 旧路径（重定向仍可用） | 新路径 |
+| 旧路径（迁移状态见表内） | 新路径 |
 |---|---|
 | `git.enjoye.top/enjoydream/ekit/…`（ekit 单体，冻结维护） | `github.com/oekit/…` |
 | `github.com/yi-nology/ekit-…` | `github.com/oekit/…` |
