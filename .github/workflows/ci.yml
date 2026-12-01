@@ -271,14 +271,19 @@ jobs:
           pat=re.compile(r'(github[.]com/oekit/[a-z0-9-]+) (v[0-9]+[.][0-9]+[.][0-9]+)')
           hits=list(pat.finditer(t))
           assert hits,'matrix.go 里找不到模块版本行'
-          # 挑第一个模块条目的 Version 字段降一档（与 go.mod 变体互斥覆盖）
-          m2=re.search(r'Version: \"v([0-9]+)[.]([0-9]+)[.]([0-9]+)\"',t)
-          assert m2,'matrix.go 里找不到 Version 字段'
+          # 挑第一个 patch>0 的**模块条目** Version 字段降一档（与 go.mod 变体互斥覆盖）。
+          # 不能固定取第一个模块：首个模块版本可能已经升到 vX.0.0，patch/minor 都无法
+          # 再降，降档后快照未变化会让 assert 直接把门禁打成恒红（而不是自证失败）。
+          mod_pat=re.compile(r'\{Path: \"github[.]com/oekit/[^\"]+\", Repo: \"[^\"]+\", Version: \"v([0-9]+)[.]([0-9]+)[.]([0-9]+)\"')
+          cands=[m for m in mod_pat.finditer(t) if int(m.group(3))>0]
+          assert cands,'matrix.go 里找不到 patch>0 的模块 Version 字段——自证无法安全降档'
+          m2=cands[0]
           a,b,c=int(m2.group(1)),int(m2.group(2)),int(m2.group(3))
-          new_c=c-1 if c>0 else c
-          new='Version: \"v%d.%d.%d\"'%(a,b,new_c) if new_c!=c else 'Version: \"v%d.%d.%d\"'%(a,b-1 if b>0 else b,c)
-          assert t[m2.start():m2.end()]!=new,'matrix.go 降档后未变化'
-          open(p,'w',encoding='utf-8').write(t[:m2.start()]+new+t[m2.end():])
+          new='v%d.%d.%d'%(a,b,c-1)
+          vstart=m2.start(1)-1
+          assert t[vstart:vstart+1]=='v','matrix.go 里 Version 字段定位失败'
+          assert t[vstart:m2.end(3)]!=new,'matrix.go 降档后未变化'
+          open(p,'w',encoding='utf-8').write(t[:vstart]+new+t[m2.end(3):])
           print('matrix.go-only 自证用例：已改写 Version 字段')
           " "$MG"
           set +e
