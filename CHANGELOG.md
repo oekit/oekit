@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.7.35] — 2026-12-02
+
+- chore(bom): 快照 v0.7.35——并行 tag 波入账（tracing v0.5.1、timertask v0.6.2 + redis v0.2.25、bootstrap v0.6.15、workflow v0.3.15 线）；Breaking 索引随 #386 生成器五类数据质量门重生成（否定语/tag 对账/归属/镜像/首发版——240→217 条，oekit/oekit#330/#331/#332/#342/#343）；Version 常量 --version v0.7.35 强制对齐
+
 ## [v0.7.34] — 2026-12-02
 
 - chore(bom): 快照 v0.7.34——23 嵌套态入账（hertz/hertzotel + hertz/hertztracer + hertz/render + kitex/nacosgov 四单元首列）+ 今日发版地板（redisx v0.16.11 / middleware v0.27.0 / timertask v0.6.0 / kitex v0.11.0 / registry/nacos v0.3.2 / pkg v0.68.2）+ Version 常量回钩（v0.7.31-33 三 tag 脱钩 v0.7.30，第七轮审计 Lane5 P1；本版起 gen_matrix_go --version 强制对齐）+ matrix_tools_ref 钉 2cad045（matrix-tools#378 同波 artifacts 先行落地）
