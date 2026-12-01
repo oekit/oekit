@@ -38,7 +38,7 @@ require (
 	github.com/oekit/pkg v0.67.0
 	github.com/oekit/redisx v0.16.10
 	github.com/oekit/registry v0.11.1
-	github.com/oekit/registry/nacos v0.3.0
+	github.com/oekit/registry/nacos v0.3.1
 	github.com/oekit/registry/nacosimpl v0.3.1
 	github.com/oekit/timertask v0.5.15
 	github.com/oekit/timertask/redis v0.2.22
