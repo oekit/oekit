@@ -4,23 +4,23 @@ go 1.26.0
 
 // ---- oekit BOM：矩阵兼容快照的地板 require（勿手改/勿 tidy，见 README）----
 require (
-	github.com/oekit/authx v0.16.0
-	github.com/oekit/bootstrap v0.8.0
+	github.com/oekit/authx v0.17.0
+	github.com/oekit/bootstrap v0.9.0
 	github.com/oekit/bootstrap/nacos v0.3.27
 	github.com/oekit/bootstrap/obs v0.2.28
-	github.com/oekit/concurrency v0.42.0
+	github.com/oekit/concurrency v0.43.0
 	github.com/oekit/core v0.21.0
 	github.com/oekit/core/transport/hertzbridge v0.1.1
-	github.com/oekit/data v0.25.2
-	github.com/oekit/etcdx v0.4.1
+	github.com/oekit/data v0.26.0
+	github.com/oekit/etcdx v0.4.2
 	github.com/oekit/gormx v0.16.1
-	github.com/oekit/hertz v0.17.0
+	github.com/oekit/hertz v0.18.1
 	github.com/oekit/hertz/crudh v0.1.1
 	github.com/oekit/hertz/health/redischeck v0.1.1
 	github.com/oekit/hertz/validatorh v0.1.1
-	github.com/oekit/httpx v0.16.0
+	github.com/oekit/httpx v0.16.1
 	github.com/oekit/k8s v0.3.4
-	github.com/oekit/kitex v0.10.4
+	github.com/oekit/kitex v0.10.5
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.0
 	github.com/oekit/kitex/istio v0.7.0
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.17
@@ -30,17 +30,17 @@ require (
 	github.com/oekit/logx/kitexlog v0.1.12
 	github.com/oekit/logx/sink v0.1.2
 	github.com/oekit/metrics v0.4.3
-	github.com/oekit/middleware v0.26.0
-	github.com/oekit/network v0.14.0
-	github.com/oekit/nns v0.13.0
-	github.com/oekit/nns-endpoint v0.5.4
+	github.com/oekit/middleware v0.26.1
+	github.com/oekit/network v0.14.1
+	github.com/oekit/nns v0.13.1
+	github.com/oekit/nns-endpoint v0.5.5
 	github.com/oekit/nns/nacos v0.1.0
-	github.com/oekit/pkg v0.65.0
-	github.com/oekit/redisx v0.16.9
-	github.com/oekit/registry v0.10.0
-	github.com/oekit/registry/nacos v0.2.0
-	github.com/oekit/registry/nacosimpl v0.3.0
-	github.com/oekit/timertask v0.5.14
+	github.com/oekit/pkg v0.67.0
+	github.com/oekit/redisx v0.16.10
+	github.com/oekit/registry v0.11.1
+	github.com/oekit/registry/nacos v0.3.0
+	github.com/oekit/registry/nacosimpl v0.3.1
+	github.com/oekit/timertask v0.5.15
 	github.com/oekit/timertask/redis v0.2.22
 	github.com/oekit/tracing v0.5.0
 	github.com/oekit/tracing/gormotel v0.1.0
