@@ -68,8 +68,9 @@ go get github.com/oekit/oekit@latest
 
 > **Go 版本**：本仓（BOM 快照）要求 **Go ≥ 1.26.0**——`go get github.com/oekit/oekit@latest`
 > 会把下游 go.mod 的 `go` 指令抬到 1.26.0（实测：`go: upgraded go 1.24 => 1.26.0`）。
-> 单模块按需取用时，其 Go 地板**由各仓 `go.mod` 决定**——全部模块（含
-> pkg / logx / core / concurrency / registry / timertask / workflow 等轻量仓）
+> 单模块按需取用时，其 Go 地板**由各仓 `go.mod` 决定**——除工具模块
+> `github.com/oekit/kitex/cmd/thrift2openapi`（v0.1.0，Go 1.25.0）外，其余模块
+> （含 pkg / logx / core / concurrency / registry / timertask / workflow 等轻量仓）
 > 当前均要求 **Go ≥ 1.26.0**（oekit/oekit#252：旧文案的「轻量模块 ≥ 1.24」
 > 已失效，按 1.24 安装会失败）。本 badge 只描述伞仓自身。
 
