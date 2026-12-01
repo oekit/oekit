@@ -13,6 +13,7 @@ package oekit
 import (
 	"reflect"
 	"slices"
+	"sync"
 	"testing"
 )
 
@@ -90,6 +91,59 @@ func TestMatrixCopyIsolation(t *testing.T) {
 			if b.Version == "v9.9.9" || b.Line == "injected" {
 				t.Fatalf("对嵌套 Breaking 的改写穿透到了快照（%s）", m.Path)
 			}
+		}
+	}
+}
+
+// TestCopyIsolationUnderConcurrentMutation 回归 v0.2.0 的并发形态：
+// 多 goroutine 同时读快照、改写各自副本，任何共享底层数组都会在 -race 下暴露。
+func TestCopyIsolationUnderConcurrentMutation(t *testing.T) {
+	const (
+		workers    = 8
+		iterations = 32
+	)
+	var wg sync.WaitGroup
+	wg.Add(workers)
+	for w := 0; w < workers; w++ {
+		go func() {
+			defer wg.Done()
+			for i := 0; i < iterations; i++ {
+				mods := Matrix()
+				if len(mods) == 0 {
+					t.Error("Matrix() 返回空——生成器或快照损坏")
+					return
+				}
+				mods[0].Version = "v9.9.9"
+				if len(mods[0].Breaking) > 0 {
+					mods[0].Breaking[0].Line = "injected"
+				}
+				vs := Versions()
+				if len(vs) == 0 {
+					t.Error("Versions() 返回空")
+					return
+				}
+				for k := range vs {
+					vs[k] = "v9.9.9"
+					delete(vs, k)
+				}
+			}
+		}()
+	}
+	wg.Wait()
+
+	for _, m := range Matrix() {
+		if m.Version == "v9.9.9" {
+			t.Fatalf("并发改写穿透到了快照（Version：%s）", m.Path)
+		}
+		for _, b := range m.Breaking {
+			if b.Line == "injected" {
+				t.Fatalf("并发改写穿透到了快照（Breaking：%s）", m.Path)
+			}
+		}
+	}
+	for k, v := range Versions() {
+		if v == "v9.9.9" {
+			t.Fatalf("并发改写穿透到了 Versions 快照（%s）", k)
 		}
 	}
 }
