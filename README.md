@@ -36,7 +36,7 @@ oekit 是一套按能力分层的独立 Go 模块矩阵：**23 个活跃模块�
 - **就绪门与延迟注册**：`hertz.RunServer` / `kitex.RunServer`（`WithOnReady` TCP 探活）→ `bootstrap.App.Ready()` → NNS 才注册（`bootstrap/nacos` v0.3.0 起）
 - **端点弹性**：`nns-endpoint` → `httpx`（per-service 熔断 + 换实例重试）；熔断语义统一由 `concurrency/breaker` 三态状态机（closed/open/half-open + 代绑定）供给
 - **中间件一份逻辑两端跑**：`core/chain` + `core/transport` → `middleware/chainmw` → hertz 直用、kitex 经 `kitex/chainmw.ToKitex` 桥接
-- **数据访问**：`hertz/crudh` → `gormx`（泛型 CRUD Handler / 事务防丢更新）；`redisx` → `data`（缓存接口实现）
+- **数据访问**：`hertz/crudh` → `gormx`（泛型 CRUD Handler / 事务防丢更新）；`data` → `redisx`（缓存接口实现）
 - **弹性原语**：`concurrency`（滑动窗口 / 三态自适应熔断 `ErrCircuitOpen` / CPU 自适应降载）；`redisx` 内置 ratelimit（Redis 分布式限流，故障本地兜底）
 - **优雅关停**：`hertz.RunServer` / `kitex.RunServer` → `bootstrap` 组合根（就绪门 → 排空连接 → 释放资源；Manager 正身 `core/lifecycle`）
 
@@ -85,14 +85,14 @@ go get github.com/oekit/oekit@latest
 > **v0.2.0 起 `Matrix` / `Versions` 是函数而非变量**（返回副本）：旧写法
 > `oekit.Versions[...]` / `len(oekit.Matrix)` 会编译不过，改为 `oekit.Versions()[...]` /
 > `len(oekit.Matrix())`。原因是旧的导出可变 map 无锁读取，实测并发下 `go run -race` 报
-> DATA RACE，并可能触发不可 recover 的 `fatal error: concurrent map read and map write`。`go get github.com/oekit/oekit@latest`
-会把下游已用的 oekit 模块统一抬到快照口径（MVS 地板），不会静默落到互不兼容的旧组合；
-不需要整组对齐就按需 `go get` 各模块，本包零强制。
+> DATA RACE，并可能触发不可 recover 的 `fatal error: concurrent map read and map write`。
+> `go get github.com/oekit/oekit@latest` 会把下游已用的 oekit 模块统一抬到快照口径
+> （MVS 地板），不会静默落到互不兼容的旧组合；不需要整组对齐就按需 `go get` 各模块，
+> 本包零强制。
 
 - 快照由 `matrix-tools/scripts/gen_matrix_go.py` 从各仓**远端 tag** 生成，口径与
   [versions.json](https://oekit.github.io/versions.json) 同源；矩阵版本变化后重跑生成并打新 tag（audit 有新鲜度门禁）
-- 每个模块的 GitHub Release（notes = 同版本 CHANGELOG 小节 + 该 tag go.mod 的矩阵依赖地板）
-  见各仓 Releases 页；`releases/latest` 全矩阵可解析
+- 每个模块的 GitHub Release（notes = 同版本 CHANGELOG 小节）见各仓 Releases 页，`releases/latest` 全矩阵可解析；**本仓（BOM）的 Release** 另附该 tag `go.mod` 的全矩阵依赖地板段
 - 本仓 go.mod 的 require 是无 import 的地板，**勿在此仓跑 `go mod tidy`**（会清掉；误跑后重跑生成器即恢复）
 
 ## AI Agent 入口
@@ -103,7 +103,7 @@ go get github.com/oekit/oekit@latest
 
 ## 兼容性
 
-| 旧路径（重定向仍可用） | 新路径 |
+| 旧路径（迁移状态见表内） | 新路径 |
 |---|---|
 | `git.enjoye.top/enjoydream/ekit/…`（ekit 单体，冻结维护） | `github.com/oekit/…` |
 | `github.com/yi-nology/ekit-…` | `github.com/oekit/…` |
@@ -111,7 +111,9 @@ go get github.com/oekit/oekit@latest
 | `github.com/oekit/gorm` | `github.com/oekit/gormx`（v0.3.0 起） |
 | `github.com/oekit/istio` | `github.com/oekit/kitex/istio`（v0.5.0 起，微库已收编） |
 | `github.com/oekit/handler/xxx` | `github.com/oekit/hertz/xxx`（v0.5.0 起，微库已收编） |
-| `github.com/oekit/<旧微库>`（stringx/slicex/validator 等已删仓） | `github.com/oekit/pkg/xxx`（微库并入 pkg；uidgen/validator 又于 pkg v0.10.0 拆至 oekit/authx，原 kitx） |
+| `github.com/oekit/pkg/uidgen`、`github.com/oekit/pkg/validator`（pkg v0.10.0 拆出新仓 **kitx**——拆出时名为 kitx，并非今日的 authx） | `github.com/oekit/kitx/uidgen`、`github.com/oekit/kitx/validator`（kitx 时代，v0.14.0 起仓更名 authx） |
+| `github.com/oekit/kitx/uidgen`、`github.com/oekit/kitx/validator`（kitx 旧路径，冻结于 v0.13.0） | `github.com/oekit/authx/uidgen`、`github.com/oekit/authx/validator`（v0.14.0 起，kitx 更名 authx） |
+| `github.com/oekit/<旧微库>`（stringx/slicex 等已删仓） | `github.com/oekit/pkg/xxx`（微库并入 pkg；uidgen/validator 于 pkg v0.10.0 拆出，见上两行 kitx→authx 迁移） |
 | `github.com/oekit/pkg/collectionx` | `github.com/oekit/pkg/container`（pkg v0.9.0 收编） |
 | `github.com/oekit/logx/shutdown` | `github.com/oekit/core/lifecycle`（别名已弃用） |
 | `<mod>/<mod>` 双层路径（registry/nns/workflow/kitex/middleware/hertz） | `github.com/oekit/<mod>`（模块根，2026-10-17 收平） |
