@@ -119,9 +119,18 @@ func TestVersionsCopyIsolation(t *testing.T) {
 		if len(list) == 0 {
 			continue
 		}
-		list[0].Version = "v9.9.9"
-		if again2 := BreakingOf(m.Path); again2[0].Version == "v9.9.9" {
-			t.Fatalf("BreakingOf(%q) 返回的切片与快照共享底层数组——副本隔离失效", m.Path)
+		for i := range list {
+			list[i].Version = "v9.9.9"
+			list[i].Line = "injected"
+		}
+		again2 := BreakingOf(m.Path)
+		if len(again2) != len(list) {
+			t.Fatalf("BreakingOf(%q) 多次调用长度不一致：%d != %d", m.Path, len(again2), len(list))
+		}
+		for i := range again2 {
+			if again2[i].Version == "v9.9.9" || again2[i].Line == "injected" {
+				t.Fatalf("BreakingOf(%q) 的 Breaking[%d] 与快照共享底层数组——副本隔离失效", m.Path, i)
+			}
 		}
 	}
 }
@@ -205,13 +214,12 @@ func TestBreakingModulesCopyIsolation(t *testing.T) {
 	if len(first) == 0 {
 		t.Fatal("BreakingModules() 返回空——快照损坏")
 	}
-	want := first[0]
-	first[0] = "github.com/example/tampered"
-	again := BreakingModules()
-	if len(again) == 0 {
-		t.Fatal("对 BreakingModules 副本的改写穿透到了快照")
+	want := append([]string(nil), first...)
+	for i := range first {
+		first[i] = "github.com/example/tampered"
 	}
-	if again[0] != want {
-		t.Fatalf("BreakingModules() 返回的切片与快照共享底层数组——副本隔离失效")
+	again := BreakingModules()
+	if !slices.Equal(again, want) {
+		t.Fatalf("BreakingModules() 返回的切片与快照共享底层数组——副本隔离失效：\ngot  %v\nwant %v", again, want)
 	}
 }
