@@ -20,7 +20,7 @@ require (
 	github.com/oekit/hertz/validatorh v0.1.1
 	github.com/oekit/httpx v0.16.1
 	github.com/oekit/k8s v0.3.4
-	github.com/oekit/kitex v0.10.5
+	github.com/oekit/kitex v0.10.6
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.0
 	github.com/oekit/kitex/istio v0.7.0
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.17
