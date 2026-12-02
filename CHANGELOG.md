@@ -3,9 +3,13 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
-## [v0.7.36] — 2026-12-02
+## [v0.12.0] — 2026-12-02
 
-- chore(bom): 快照 v0.7.36——nns v0.14.0（RegisterCore 下探 BREAKING 入 breakingIndex）/ nns-nacos v0.2.0（ProviderFunc 升格）/ middleware v0.27.1 / tracing v0.5.1 / timertask v0.6.2 地板入账 + README pkg 子包计数 38→39 合 1（besteffort）；Version 常量 --version 强制对齐
+- chore(bom)!: **伞仓版本线跃迁 v0.7.35 → v0.12.0**（演进阶段标记）——快照内容按 mt#378 收敛态（23 嵌套真相源 + 五道 breakingIndex 数据质量门 + 全量生成器修复 + 本窗全部 tag：timertask v0.6.2 / timertask/redis v0.2.25 / tracing v0.5.1 / middleware v0.27.1 等）全量对齐；模块清单与地板面不因跃迁变化（消费方按 @latest 跟随时为纯版本号变化，无内容迁移）。0.x 语义下 minor 跨越承载伞仓演进阶段声明，模块各自 SemVer 不受影响。
+
+- chore(bom): （原记于未发布的 v0.7.36 段，随 v0.12.0 一并生效）nns v0.14.0（RegisterCore 下探 BREAKING 入 breakingIndex）/ nns-nacos v0.2.0（ProviderFunc 升格）/ middleware v0.27.1 / tracing v0.5.1 / timertask v0.6.2 地板入账 + README pkg 子包计数 38→39 合 1（besteffort）；Version 常量 --version 强制对齐
+关联问题单：oekit#262。
+
 
 ## [v0.7.35] — 2026-12-02
 
