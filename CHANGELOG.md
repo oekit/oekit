@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.12.1] — 2026-12-04
+
+- chore(bom): 快照 v0.12.1——12-04 八仓发版波入账（pkg v0.69.0 / redisx v0.16.12 / middleware v0.27.2 / bootstrap v0.9.1 / timertask v0.6.3 / data v0.26.2 / kitex v0.11.1 / hertz v0.19.1）+ Breaking 索引随新版本节重生成；Version 常量 --version v0.12.1 强制对齐（接续 v0.12.0 版本线）
+
 ## [v0.12.0] — 2026-12-02
 
 - chore(bom)!: **伞仓版本线跃迁 v0.7.35 → v0.12.0**（演进阶段标记）——快照内容按 mt#378 收敛态（23 嵌套真相源 + 五道 breakingIndex 数据质量门 + 全量生成器修复 + 本窗全部 tag：timertask v0.6.2 / timertask/redis v0.2.25 / tracing v0.5.1 / middleware v0.27.1 等）全量对齐；模块清单与地板面不因跃迁变化（消费方按 @latest 跟随时为纯版本号变化，无内容迁移）。0.x 语义下 minor 跨越承载伞仓演进阶段声明，模块各自 SemVer 不受影响。
