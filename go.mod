@@ -4,7 +4,7 @@ go 1.26.0
 
 // ---- oekit BOM：矩阵兼容快照的地板 require（勿手改/勿 tidy，见 README）----
 require (
-	github.com/oekit/authx v0.17.0
+	github.com/oekit/authx v0.17.1
 	github.com/oekit/bootstrap v0.9.1
 	github.com/oekit/bootstrap/nacos v0.3.27
 	github.com/oekit/bootstrap/obs v0.2.28
@@ -12,7 +12,7 @@ require (
 	github.com/oekit/core v0.21.0
 	github.com/oekit/core/transport/hertzbridge v0.1.1
 	github.com/oekit/data v0.26.2
-	github.com/oekit/etcdx v0.4.2
+	github.com/oekit/etcdx v0.4.3
 	github.com/oekit/gormx v0.16.1
 	github.com/oekit/hertz v0.19.1
 	github.com/oekit/hertz/crudh v0.1.1
@@ -40,7 +40,7 @@ require (
 	github.com/oekit/nns-endpoint v0.5.5
 	github.com/oekit/nns/nacos v0.2.0
 	github.com/oekit/pkg v0.69.0
-	github.com/oekit/redisx v0.16.12
+	github.com/oekit/redisx v0.17.0
 	github.com/oekit/registry v0.11.1
 	github.com/oekit/registry/nacos v0.3.2
 	github.com/oekit/registry/nacosimpl v0.3.1
