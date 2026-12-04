@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.12.2] — 2026-12-05
+
+- chore(bom): 快照 v0.12.2——12-05 发版波入账（redisx v0.17.0 / authx v0.17.1 / etcdx v0.4.3）+ Breaking 索引随新版本节重生成（redisx v0.17.0：`GetDelCompat` 删除、Redis ≥ 6.2 地板、Semaphore 会话 token 语义——Release/Renew 仅作用于本实例 Acquire 的会话）；Version 常量 --version v0.12.2 对齐；matrix_tools_ref 钉当前 main（生成器口径）。
+
 ## [v0.12.1] — 2026-12-04
 
 - chore(bom): 快照 v0.12.1——12-04 八仓发版波入账（pkg v0.69.0 / redisx v0.16.12 / middleware v0.27.2 / bootstrap v0.9.1 / timertask v0.6.3 / data v0.26.2 / kitex v0.11.1 / hertz v0.19.1）+ Breaking 索引随新版本节重生成；Version 常量 --version v0.12.1 强制对齐（接续 v0.12.0 版本线）
