@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.12.10] — 2026-12-06
+
+- chore(bom): 快照 v0.12.10——R10 发版入账（pkg **v0.70.0**：api-lifecycle remove 期限履约，删 slicex Contains/Index + contextx ValueOnlyFrom（BREAKING）；hertz **v0.19.2**：clientip 内容桶表硬上界；timertask/redis **v0.2.26**：嵌套 lint 存量清零）；Breaking 索引随新版本节重生成；Version 常量 --version v0.12.10 对齐。
+
 ## [v0.12.9] — 2026-12-05
 
 - chore(bom): 快照 v0.12.9——R8 收口发版入账（registry **v0.11.3**：注册面不可路由补 loopback/未指定 + urlguard 子集差分表；gormx **v0.16.2**：MySQL DateBucket 文本统一 + RepairSequences 并发 DDL 容错）；Version 常量 --version v0.12.9 对齐。
