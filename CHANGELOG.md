@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.12.8] — 2026-12-05
+
+- chore(bom): 快照 v0.12.8——R7 单源波入账（pkg **v0.69.1**：Retry-After 规范单源；concurrency **v0.43.1**：retry/httpx 薄委托；nns **v0.14.1**：registry 委托 sdbridge）；Version 常量 --version v0.12.8 对齐。
+
 ## [v0.12.7] — 2026-12-05
 
 - chore(bom): 快照 v0.12.7——R6 深度审计修复波入账（data **v0.27.0**：P0 具名主键 panic/Bloom 时序/L1 落盘校验/Tx 哨兵；middleware **v0.28.0**：角色头多值 fail-closed/栈顺序契约/401 WWW-Auth 等；core **v0.22.0**：关停日志 panic 隔离/${VAR} fail-closed/ReadyProbe/range 精度/watcher/ServerIP/governance 严格解码）；Breaking 索引随新版本节重生成；Version 常量 --version v0.12.7 对齐。
