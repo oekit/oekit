@@ -40,7 +40,7 @@ require (
 	github.com/oekit/nns-endpoint v0.5.5
 	github.com/oekit/nns/nacos v0.2.0
 	github.com/oekit/pkg v0.69.0
-	github.com/oekit/redisx v0.17.0
+	github.com/oekit/redisx v0.18.0
 	github.com/oekit/registry v0.11.2
 	github.com/oekit/registry/nacos v0.4.0
 	github.com/oekit/registry/nacosimpl v0.3.2
