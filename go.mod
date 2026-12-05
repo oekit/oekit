@@ -8,7 +8,7 @@ require (
 	github.com/oekit/bootstrap v0.9.1
 	github.com/oekit/bootstrap/nacos v0.3.27
 	github.com/oekit/bootstrap/obs v0.2.28
-	github.com/oekit/concurrency v0.43.0
+	github.com/oekit/concurrency v0.43.1
 	github.com/oekit/core v0.22.0
 	github.com/oekit/core/transport/hertzbridge v0.1.1
 	github.com/oekit/data v0.27.0
@@ -36,10 +36,10 @@ require (
 	github.com/oekit/metrics v0.4.3
 	github.com/oekit/middleware v0.28.0
 	github.com/oekit/network v0.14.2
-	github.com/oekit/nns v0.14.0
+	github.com/oekit/nns v0.14.1
 	github.com/oekit/nns-endpoint v0.5.5
 	github.com/oekit/nns/nacos v0.2.0
-	github.com/oekit/pkg v0.69.0
+	github.com/oekit/pkg v0.69.1
 	github.com/oekit/redisx v0.19.0
 	github.com/oekit/registry v0.11.2
 	github.com/oekit/registry/nacos v0.4.0
