@@ -9,13 +9,13 @@ require (
 	github.com/oekit/bootstrap/nacos v0.3.27
 	github.com/oekit/bootstrap/obs v0.2.28
 	github.com/oekit/concurrency v0.43.0
-	github.com/oekit/core v0.21.0
+	github.com/oekit/core v0.21.1
 	github.com/oekit/core/transport/hertzbridge v0.1.1
 	github.com/oekit/data v0.26.2
 	github.com/oekit/etcdx v0.4.3
 	github.com/oekit/gormx v0.16.1
 	github.com/oekit/hertz v0.19.1
-	github.com/oekit/hertz/crudh v0.1.1
+	github.com/oekit/hertz/crudh v0.1.2
 	github.com/oekit/hertz/health/redischeck v0.1.1
 	github.com/oekit/hertz/hertzotel v0.1.2
 	github.com/oekit/hertz/hertztracer v0.1.2
@@ -24,26 +24,26 @@ require (
 	github.com/oekit/httpx v0.16.1
 	github.com/oekit/k8s v0.3.4
 	github.com/oekit/kitex v0.11.1
-	github.com/oekit/kitex/cmd/thrift2openapi v0.1.0
+	github.com/oekit/kitex/cmd/thrift2openapi v0.1.1
 	github.com/oekit/kitex/istio v0.7.0
-	github.com/oekit/kitex/nacosgov v0.2.0
+	github.com/oekit/kitex/nacosgov v0.2.1
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.17
 	github.com/oekit/logx v0.14.0
-	github.com/oekit/logx/hertzlog v0.1.2
-	github.com/oekit/logx/hlog v0.1.12
-	github.com/oekit/logx/kitexlog v0.1.12
-	github.com/oekit/logx/sink v0.1.2
+	github.com/oekit/logx/hertzlog v0.2.0
+	github.com/oekit/logx/hlog v0.1.13
+	github.com/oekit/logx/kitexlog v0.1.13
+	github.com/oekit/logx/sink v0.1.3
 	github.com/oekit/metrics v0.4.3
 	github.com/oekit/middleware v0.27.2
-	github.com/oekit/network v0.14.1
+	github.com/oekit/network v0.14.2
 	github.com/oekit/nns v0.14.0
 	github.com/oekit/nns-endpoint v0.5.5
 	github.com/oekit/nns/nacos v0.2.0
 	github.com/oekit/pkg v0.69.0
 	github.com/oekit/redisx v0.17.0
-	github.com/oekit/registry v0.11.1
-	github.com/oekit/registry/nacos v0.3.2
-	github.com/oekit/registry/nacosimpl v0.3.1
+	github.com/oekit/registry v0.11.2
+	github.com/oekit/registry/nacos v0.4.0
+	github.com/oekit/registry/nacosimpl v0.3.2
 	github.com/oekit/timertask v0.6.3
 	github.com/oekit/timertask/redis v0.2.25
 	github.com/oekit/tracing v0.5.1

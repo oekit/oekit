@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.12.3] — 2026-12-05
+
+- chore(bom): 快照 v0.12.3——12-05 第二轮发版波入账（core v0.21.1 / network v0.14.2 / registry v0.11.2 / registry/nacos v0.4.0 / registry/nacosimpl v0.3.2 / logx hlog v0.1.13·sink v0.1.3·hertzlog v0.2.0·kitexlog v0.1.13 / hertz/crudh v0.1.2 / kitex cmd/thrift2openapi v0.1.1·nacosgov v0.2.1）；Breaking 索引随新版本节重生成（registry/nacos v0.4.0：LoadAndMerge 加 ctx；logx/hertzlog v0.2.0：identity 适配函数删除）；Version 常量 --version v0.12.3 对齐。
+
 ## [v0.12.2] — 2026-12-05
 
 - chore(bom): 快照 v0.12.2——12-05 发版波入账（redisx v0.17.0 / authx v0.17.1 / etcdx v0.4.3）+ Breaking 索引随新版本节重生成（redisx v0.17.0：`GetDelCompat` 删除、Redis ≥ 6.2 地板、Semaphore 会话 token 语义——Release/Renew 仅作用于本实例 Acquire 的会话）；Version 常量 --version v0.12.2 对齐；matrix_tools_ref 钉当前 main（生成器口径）。
