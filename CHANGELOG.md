@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.12.6] — 2026-12-05
+
+- chore(bom): 快照 v0.12.6——redisx **v0.19.0** additive 入账（Semaphore `WithSemaphorePrefix` 命名空间前缀 + Lock `WithRetryJitter` 重试间隔抖动；默认行为不变）；Version 常量 --version v0.12.6 对齐。
+
 ## [v0.12.5] — 2026-12-05
 
 - chore(bom): 快照 v0.12.5——redisx **v0.18.1** 入账（测试硬化波：8 fuzz/属性目标实跑零缺陷、distlock 不稳定测试 sleep 28→6、drained/tick 注入确定性 seam、热路径 benchmark 基线；无 API/行为变更）；Version 常量 --version v0.12.5 对齐。
