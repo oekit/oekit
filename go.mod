@@ -28,11 +28,11 @@ require (
 	github.com/oekit/kitex/istio v0.7.0
 	github.com/oekit/kitex/nacosgov v0.2.1
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.17
-	github.com/oekit/logx v0.14.0
-	github.com/oekit/logx/hertzlog v0.2.0
-	github.com/oekit/logx/hlog v0.1.13
-	github.com/oekit/logx/kitexlog v0.1.13
-	github.com/oekit/logx/sink v0.1.3
+	github.com/oekit/logx v0.15.0
+	github.com/oekit/logx/hertzlog v0.2.1
+	github.com/oekit/logx/hlog v0.1.14
+	github.com/oekit/logx/kitexlog v0.1.14
+	github.com/oekit/logx/sink v0.1.4
 	github.com/oekit/metrics v0.4.3
 	github.com/oekit/middleware v0.28.0
 	github.com/oekit/network v0.14.2
