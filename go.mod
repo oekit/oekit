@@ -39,13 +39,13 @@ require (
 	github.com/oekit/nns v0.14.1
 	github.com/oekit/nns-endpoint v0.5.5
 	github.com/oekit/nns/nacos v0.2.0
-	github.com/oekit/pkg v0.70.1
+	github.com/oekit/pkg v0.71.0
 	github.com/oekit/redisx v0.19.0
 	github.com/oekit/registry v0.11.3
 	github.com/oekit/registry/nacos v0.4.0
 	github.com/oekit/registry/nacosimpl v0.3.2
 	github.com/oekit/timertask v0.6.3
-	github.com/oekit/timertask/redis v0.2.26
+	github.com/oekit/timertask/redis v0.5.0
 	github.com/oekit/tracing v0.5.1
 	github.com/oekit/tracing/gormotel v0.1.0
 	github.com/oekit/tracing/redisotel v0.1.0
