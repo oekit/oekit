@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.12.18] — 2026-12-08
+
+- chore(bom): 快照 v0.12.18——pkg **v0.74.1**（CodeQL Alert #1 AnyToInt 32 位边界检查）；concurrency **v0.44.1**（#449/#450 限流换速/回 0 闭合 + panic 8/8）；registry **v0.11.4** + **nacos/v0.4.1** + **nacosimpl/v0.3.3**（#355 configbridge 快照入派发锁 + 嵌套父地板对齐）；network **v0.15.0**（#326 Broadcaster 丢帧计数与观测）；data **v0.28.0**（门面壳同步 + #408/#409）；httpx **v0.16.2**（#355/#356/#357 + CodeQL）；middleware **v0.30.0**（#401/#403-#406）；kitex **v0.11.2** + **kitexotel/v0.7.18**（#425 + 嵌套父地板对齐）；nns-endpoint **v0.5.7**（#307/#308）；Version 常量 --version v0.12.18 对齐。
+
 ## [v0.12.17] — 2026-12-08
 
 - chore(bom): 快照 v0.12.17——core **v0.23.0** + core/transport/hertzbridge **v0.1.2**（父地板对齐）；pkg **v0.74.0**（KeyedEntry 按 (cacheKey, mergeKey) 回填 + secretx/cache 文档收口 + CodeQL 定时扫描）；gormx **v0.17.0**（Delete 事务对称 #343 / Update·Delete 事务感知钩子 #344 / BatchCreate 显式事务 #345 / IntSoftDelete 唯一键警示与 UniqueAliveIndexSQL #346）；redisx **v0.20.0**（MGet 分批上限+Ring 降级 #341 / Pipeline 分片多键立约与 ErrCrossSlotKeys #342）；Version 常量 --version v0.12.17 对齐。
