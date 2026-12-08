@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.12.17] — 2026-12-08
+
+- chore(bom): 快照 v0.12.17——core **v0.23.0** + core/transport/hertzbridge **v0.1.2**（父地板对齐）；pkg **v0.74.0**（KeyedEntry 按 (cacheKey, mergeKey) 回填 + secretx/cache 文档收口 + CodeQL 定时扫描）；gormx **v0.17.0**（Delete 事务对称 #343 / Update·Delete 事务感知钩子 #344 / BatchCreate 显式事务 #345 / IntSoftDelete 唯一键警示与 UniqueAliveIndexSQL #346）；redisx **v0.20.0**（MGet 分批上限+Ring 降级 #341 / Pipeline 分片多键立约与 ErrCrossSlotKeys #342）；Version 常量 --version v0.12.17 对齐。
+
 ## [v0.12.16] — 2026-12-08
 
 - chore(bom): 快照 v0.12.16——pkg **v0.73.0**（httpjson RawResponse 透出响应头）；nns-endpoint **v0.5.6**（依赖地板追平：nns v0.14.1 + nns/nacos v0.2.0 + pkg v0.73.0，修掉已发布产物地板过旧时与 nns v0.14.x 组合的编译失败）；bootstrap/nacos **v0.3.28**（同上地板追平）；Breaking 索引随新版本节重生成；Version 常量 --version v0.12.16 对齐（matrix-tools#406）
