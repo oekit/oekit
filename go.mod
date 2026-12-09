@@ -8,7 +8,7 @@ require (
 	github.com/oekit/bootstrap v0.9.1
 	github.com/oekit/bootstrap/nacos v0.3.28
 	github.com/oekit/bootstrap/obs v0.2.28
-	github.com/oekit/concurrency v0.44.1
+	github.com/oekit/concurrency v0.45.0
 	github.com/oekit/core v0.23.0
 	github.com/oekit/core/transport/hertzbridge v0.1.2
 	github.com/oekit/data v0.28.0
@@ -22,7 +22,7 @@ require (
 	github.com/oekit/hertz/render v0.1.2
 	github.com/oekit/hertz/validatorh v0.1.1
 	github.com/oekit/httpx v0.16.2
-	github.com/oekit/k8s v0.3.4
+	github.com/oekit/k8s v0.3.5
 	github.com/oekit/kitex v0.11.2
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.1
 	github.com/oekit/kitex/istio v0.7.0
@@ -39,7 +39,7 @@ require (
 	github.com/oekit/nns v0.14.1
 	github.com/oekit/nns-endpoint v0.5.7
 	github.com/oekit/nns/nacos v0.2.0
-	github.com/oekit/pkg v0.75.0
+	github.com/oekit/pkg v0.76.0
 	github.com/oekit/redisx v0.20.0
 	github.com/oekit/registry v0.11.4
 	github.com/oekit/registry/nacos v0.4.1
