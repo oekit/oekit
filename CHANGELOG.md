@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.15.1] — 2026-12-10
+
+- chore(bom): 快照 v0.15.1——tracing **v0.7.0** 入账（**BREAKING**：缺省传播器组合摘除 OpenTracing 互操作项，tracing#266；新增 `Config.OpenTracing` 开关可显式恢复 v0.6.x 组合）；其余 45 个模块地板**逐条比对无变化**（46 条登记表条目数不变，唯一变化是 tracing 的 Path→Version）。Version 常量 --version v0.15.1 对齐。
+
 ## [v0.15.0] — 2026-12-10
 
 - chore(bom): 快照 v0.12.20——治理发版波 38 tag 入账：hertz **v0.19.3**（6 嵌套 train）；kitex **v0.11.3**（3 嵌套 train）；tracing **v0.6.1**（gormotel/redisotel train + SA1019 留痕）；registry **v0.11.5**（nacos v0.4.2/nacosimpl v0.3.4 train）；nns **v0.14.2**（nacos v0.2.1 train）；bootstrap **v0.9.2**（obs v0.2.29 train）；timertask **v0.6.4**（redis v0.5.1 train）；middleware **v0.30.1**（chainmw 预算收口）；network **v0.16.0**（**BREAKING** streamx Close(ctx)）；redisx **v0.20.1/v0.20.2**（审计 P3 收口 + 劈叉补正）；gormx **v0.17.1**、authx **v0.17.2**、data **v0.28.1**、httpx **v0.16.3**、nns-endpoint **v0.5.8**、workflow **v0.11.7**、k8s **v0.3.6**、etcdx **v0.4.4**、metrics **v0.4.4**、logx **v0.15.1**、core **v0.23.1**（api-lifecycle 23/23 收口 + CodeQL 23/23 覆盖）；Version 常量 --version v0.15.0 对齐（BOM 版本线跃迁 v0.12→v0.15：v0.12.20 未进任何消费面即被本版替换，旧 tag/Release 已撤）。
