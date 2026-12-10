@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.12.20] — 2026-12-10
+
+- chore(bom): 快照 v0.12.20——治理发版波 38 tag 入账：hertz **v0.19.3**（6 嵌套 train）；kitex **v0.11.3**（3 嵌套 train）；tracing **v0.6.1**（gormotel/redisotel train + SA1019 留痕）；registry **v0.11.5**（nacos v0.4.2/nacosimpl v0.3.4 train）；nns **v0.14.2**（nacos v0.2.1 train）；bootstrap **v0.9.2**（obs v0.2.29 train）；timertask **v0.6.4**（redis v0.5.1 train）；middleware **v0.30.1**（chainmw 预算收口）；network **v0.16.0**（**BREAKING** streamx Close(ctx)）；redisx **v0.20.1/v0.20.2**（审计 P3 收口 + 劈叉补正）；gormx **v0.17.1**、authx **v0.17.2**、data **v0.28.1**、httpx **v0.16.3**、nns-endpoint **v0.5.8**、workflow **v0.11.7**、k8s **v0.3.6**、etcdx **v0.4.4**、metrics **v0.4.4**、logx **v0.15.1**、core **v0.23.1**（api-lifecycle 23/23 收口 + CodeQL 23/23 覆盖）；Version 常量 --version v0.12.20 对齐。
+
 ## [v0.12.19] — 2026-12-09
 
 - chore(bom): 快照 v0.12.19——pkg **v0.76.0**（envx 新增 K=V 环境变量清单纪律包 #722 + stringx.TruncTailBytes #720 + convert 宽松取值家族 #721 + encoding.Sha256Tee #723 + 微助手三件 #724）；concurrency **v0.45.0**（ratelimit.Realert 键控重报原语 #458 + async.DetachedWithTimeout #459 + 依赖地板追平 pkg v0.76.0）；k8s **v0.3.5**（Config 新增 Context 字段按名选 context，未知 context 报错不静默回落）；pkg 子包口径 39→40 合 1（envx 入公开子包清单）；Version 常量 --version v0.12.19 对齐。
