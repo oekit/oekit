@@ -3,6 +3,17 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.15.2] — 2026-12-12
+
+- chore(bom): 快照 v0.15.2——**四地板抬升**（本轮治理发版列车入账，全部为 additive 面，无新增 BREAKING 条目）：
+  - pkg **v0.79.0**（承 v0.78.0 集合查找族/路径取值族/envx 严格白名单/流式哈希读面/保尾 rune 截断/多错误递归展平/sse 客户端侧对偶 + v0.77.0 pathx ContentDisposition + v0.79.0 errors.PanicError.ValueType）；
+  - concurrency **v0.48.0**（承 v0.47.0 drain 优雅排水子包 + v0.46.0 退避节奏/OnSentinel/group.All/Runner fn-error 上报/PanicError.As 跨载体互认/KeyedGate 回收口）；
+  - authx **v0.19.0**（承 v0.18.0 JWT WithTypHeader/分型签发选项/RotateRefresh 认领败方映射 ErrReplayed）；
+  - middleware **v0.31.0**（BearerTokenAuth 验证后 ctx 改写钩子）。
+  其余 42 个模块地板逐条比对无变化（46 条登记表条目数不变，唯一变化是 4 条 Path→Version）。Version 常量 --version v0.15.2 对齐。
+
+关联问题单：oekit/oekit#396、concurrency#470、middleware#424、authx#291、pkg#751。
+
 ## [v0.15.1] — 2026-12-10
 
 - chore(bom): 快照 v0.15.1——tracing **v0.7.0** 入账（**BREAKING**：缺省传播器组合摘除 OpenTracing 互操作项，tracing#266；新增 `Config.OpenTracing` 开关可显式恢复 v0.6.x 组合）；其余 45 个模块地板**逐条比对无变化**（46 条登记表条目数不变，唯一变化是 tracing 的 Path→Version）。Version 常量 --version v0.15.1 对齐。
