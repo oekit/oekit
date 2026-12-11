@@ -3,6 +3,12 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.15.3] — 2026-12-12
+
+- chore(bom): 快照 v0.15.3——**矩阵层序修正**（logx 下移至 concurrency 之前）：logx 零矩阵依赖（go.mod 不 require 任何 oekit/*）⇒ 是叶子门面；上一版 drain 子包引入的 logx 依赖在旧层序下违例（依赖方向：被依赖者应排在依赖者之后）。本版只调整 matrix.go 的模块登记顺序，**46 条登记条目数不变、地板逐条比对无变化**（pkg v0.79.0 / concurrency v0.48.0 / authx v0.19.0 / middleware v0.31.0 四条地板保持 v0.15.2 的快照）。Version 常量 --version v0.15.3 对齐。
+
+关联问题单：oekit/oekit#396、matrix-tools#418。
+
 ## [v0.15.2] — 2026-12-12
 
 - chore(bom): 快照 v0.15.2——**四地板抬升**（本轮治理发版列车入账，全部为 additive 面，无新增 BREAKING 条目）：
