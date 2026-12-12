@@ -8,7 +8,7 @@ require (
 	github.com/oekit/bootstrap v0.9.2
 	github.com/oekit/bootstrap/nacos v0.3.28
 	github.com/oekit/bootstrap/obs v0.2.29
-	github.com/oekit/concurrency v0.48.0
+	github.com/oekit/concurrency v0.49.0
 	github.com/oekit/core v0.23.1
 	github.com/oekit/core/transport/hertzbridge v0.1.2
 	github.com/oekit/data v0.28.1
