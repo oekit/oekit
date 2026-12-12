@@ -28,7 +28,7 @@ oekit 是一套按能力分层的独立 Go 模块矩阵：**23 个活跃模块�
 | 数据访问 | [gormx](https://github.com/oekit/gormx) · [redisx](https://github.com/oekit/redisx) · [etcdx](https://github.com/oekit/etcdx) · [data](https://github.com/oekit/data) · [timertask](https://github.com/oekit/timertask) |
 | 通信 · 服务治理 | [httpx](https://github.com/oekit/httpx) · [nns-endpoint](https://github.com/oekit/nns-endpoint) · [network](https://github.com/oekit/network) · [nns](https://github.com/oekit/nns) · [registry](https://github.com/oekit/registry) |
 | 可观测性 | [tracing](https://github.com/oekit/tracing) · [metrics](https://github.com/oekit/metrics) |
-| 基础库 | [pkg](https://github.com/oekit/pkg)（40 合 1）· [concurrency](https://github.com/oekit/concurrency) · [logx](https://github.com/oekit/logx)（统一日志门面，零依赖地基）· [core](https://github.com/oekit/core) · [authx](https://github.com/oekit/authx)（标识与校验 + hash，原 kitx）|
+| 基础库 | [pkg](https://github.com/oekit/pkg)（41 合 1）· [concurrency](https://github.com/oekit/concurrency) · [logx](https://github.com/oekit/logx)（统一日志门面，零依赖地基）· [core](https://github.com/oekit/core) · [authx](https://github.com/oekit/authx)（标识与校验 + hash，原 kitx）|
 
 几条关键依赖链：
 
