@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.15.12] — 2026-12-20
+
+- chore(bom): 快照 v0.15.12——hertz **v0.20.0** 入账（WithReadyProbeAddr 探活地址覆盖选项，hertz#518；并行会话发版）。gen_matrix_go 重生成 matrix.go（46 模块）。
+
 ## [v0.15.11] — 2026-12-20
 
 - chore(bom): 快照 v0.15.11——发版尾四仓+地板波入账：middleware **v0.32.0**（ratelimit MaxEntries 缺省护栏 100000 #453 / response 空前缀回历史语义 #126 / contrib 双射归一 #125 / pprof fgprof 兄弟前缀 #124 / chainmw Recovery 对齐 #123 / csrf Secret fail-fast #122 / jwt 签发验签同源）、data **v0.29.0**（redisx 三模式壳导出 + gormx v0.19.0 主从壳）、workflow **v0.12.0**（BREAKING：Switch 构造期拒 nil 改 error 形态 #243）、network **v0.17.0**（BREAKING：conn nil-dialer fail-fast + Write 10s 默认写超时 #371）、concurrency **v0.52.0** / logx **v0.16.0** / metrics **v0.5.0** / tracing **v0.8.0** / pkg **v0.85.0**（kv 子包）。gen_matrix_go 重生成 go.mod + matrix.go（46 模块）。
