@@ -14,7 +14,7 @@ require (
 	github.com/oekit/data v0.29.0
 	github.com/oekit/etcdx v0.5.0
 	github.com/oekit/gormx v0.19.0
-	github.com/oekit/hertz v0.19.3
+	github.com/oekit/hertz v0.20.0
 	github.com/oekit/hertz/crudh v0.1.3
 	github.com/oekit/hertz/health/redischeck v0.1.2
 	github.com/oekit/hertz/hertzotel v0.1.3
