@@ -8,10 +8,10 @@ require (
 	github.com/oekit/bootstrap v0.9.2
 	github.com/oekit/bootstrap/nacos v0.3.28
 	github.com/oekit/bootstrap/obs v0.2.29
-	github.com/oekit/concurrency v0.51.0
+	github.com/oekit/concurrency v0.52.0
 	github.com/oekit/core v0.23.1
 	github.com/oekit/core/transport/hertzbridge v0.1.2
-	github.com/oekit/data v0.28.1
+	github.com/oekit/data v0.29.0
 	github.com/oekit/etcdx v0.5.0
 	github.com/oekit/gormx v0.19.0
 	github.com/oekit/hertz v0.19.3
@@ -21,33 +21,33 @@ require (
 	github.com/oekit/hertz/hertztracer v0.1.3
 	github.com/oekit/hertz/render v0.1.3
 	github.com/oekit/hertz/validatorh v0.1.2
-	github.com/oekit/httpx v0.16.3
-	github.com/oekit/k8s v0.3.6
-	github.com/oekit/kitex v0.12.0
+	github.com/oekit/httpx v0.17.0
+	github.com/oekit/k8s v0.3.7
+	github.com/oekit/kitex v0.12.1
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.1
 	github.com/oekit/kitex/istio v0.7.1
 	github.com/oekit/kitex/nacosgov v0.2.2
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.19
-	github.com/oekit/logx v0.15.1
+	github.com/oekit/logx v0.16.0
 	github.com/oekit/logx/hertzlog v0.2.1
 	github.com/oekit/logx/hlog v0.1.14
 	github.com/oekit/logx/kitexlog v0.1.14
 	github.com/oekit/logx/sink v0.1.4
-	github.com/oekit/metrics v0.4.4
-	github.com/oekit/middleware v0.31.0
-	github.com/oekit/network v0.16.0
-	github.com/oekit/nns v0.14.2
+	github.com/oekit/metrics v0.5.0
+	github.com/oekit/middleware v0.32.0
+	github.com/oekit/network v0.17.0
+	github.com/oekit/nns v0.15.0
 	github.com/oekit/nns-endpoint v0.5.8
-	github.com/oekit/nns/nacos v0.2.1
+	github.com/oekit/nns/nacos v0.3.0
 	github.com/oekit/pkg v0.85.0
-	github.com/oekit/redisx v0.23.0
+	github.com/oekit/redisx v0.24.0
 	github.com/oekit/registry v0.11.5
 	github.com/oekit/registry/nacos v0.4.2
 	github.com/oekit/registry/nacosimpl v0.3.4
 	github.com/oekit/timertask v0.6.4
 	github.com/oekit/timertask/redis v0.5.1
-	github.com/oekit/tracing v0.7.0
+	github.com/oekit/tracing v0.8.0
 	github.com/oekit/tracing/gormotel v0.1.1
 	github.com/oekit/tracing/redisotel v0.1.1
-	github.com/oekit/workflow v0.11.7
+	github.com/oekit/workflow v0.12.0
 )
