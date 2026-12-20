@@ -13,7 +13,7 @@ require (
 	github.com/oekit/core/transport/hertzbridge v0.1.2
 	github.com/oekit/data v0.28.1
 	github.com/oekit/etcdx v0.5.0
-	github.com/oekit/gormx v0.18.0
+	github.com/oekit/gormx v0.19.0
 	github.com/oekit/hertz v0.19.3
 	github.com/oekit/hertz/crudh v0.1.3
 	github.com/oekit/hertz/health/redischeck v0.1.2
