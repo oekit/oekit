@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.15.11] — 2026-12-20
+
+- chore(bom): 快照 v0.15.11——发版尾四仓+地板波入账：middleware **v0.32.0**（ratelimit MaxEntries 缺省护栏 100000 #453 / response 空前缀回历史语义 #126 / contrib 双射归一 #125 / pprof fgprof 兄弟前缀 #124 / chainmw Recovery 对齐 #123 / csrf Secret fail-fast #122 / jwt 签发验签同源）、data **v0.29.0**（redisx 三模式壳导出 + gormx v0.19.0 主从壳）、workflow **v0.12.0**（BREAKING：Switch 构造期拒 nil 改 error 形态 #243）、network **v0.17.0**（BREAKING：conn nil-dialer fail-fast + Write 10s 默认写超时 #371）、concurrency **v0.52.0** / logx **v0.16.0** / metrics **v0.5.0** / tracing **v0.8.0** / pkg **v0.85.0**（kv 子包）。gen_matrix_go 重生成 go.mod + matrix.go（46 模块）。
+
 ## [v0.15.6] — 2026-12-13
 
 - chore(bom): 快照 v0.15.6——修复波入账：pkg **v0.81.0**（sse Hub unsubscribe 持锁关通道消 send-on-closed panic #781 / errors Append 全路径展平补完 #746 承诺 #775 / sse 客户端面四项 #777 / stringx+envx #778）；authx **v0.19.1**（jwt Refresh 继承 header typ 修 RFC 9068 首轮换丢失 #330 / KickContended 双 %w + MGetter 长度防御 #331）；concurrency/middleware/tracing 文档收口（#494/#436/#285）；全矩阵 21 仓 pkg v0.81.0 + authx v0.19.1 地板追平；Version 常量 --version v0.15.6 对齐。
