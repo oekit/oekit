@@ -12,7 +12,7 @@ require (
 	github.com/oekit/core v0.23.1
 	github.com/oekit/core/transport/hertzbridge v0.1.2
 	github.com/oekit/data v0.28.1
-	github.com/oekit/etcdx v0.4.4
+	github.com/oekit/etcdx v0.5.0
 	github.com/oekit/gormx v0.18.0
 	github.com/oekit/hertz v0.19.3
 	github.com/oekit/hertz/crudh v0.1.3
@@ -39,8 +39,8 @@ require (
 	github.com/oekit/nns v0.14.2
 	github.com/oekit/nns-endpoint v0.5.8
 	github.com/oekit/nns/nacos v0.2.1
-	github.com/oekit/pkg v0.84.0
-	github.com/oekit/redisx v0.21.0
+	github.com/oekit/pkg v0.85.0
+	github.com/oekit/redisx v0.23.0
 	github.com/oekit/registry v0.11.5
 	github.com/oekit/registry/nacos v0.4.2
 	github.com/oekit/registry/nacosimpl v0.3.4
