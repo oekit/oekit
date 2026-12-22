@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.16.11] — 2026-12-23
+
+- chore(bom): 快照 v0.16.11——data **v0.31.1** 补丁入账（data/cache 门面转发 pkg v0.88.0 新增哨兵 ErrInvalidationGuardUnsupported，修复 audit 壳同步门禁）；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块，其余组合与 v0.16.10 一致）
+
 ## [v0.16.10] — 2026-12-23
 
 - chore(bom): 快照 v0.16.10——code_pattern 门禁收口补丁入账：pkg **v0.88.1**（procx attach 失败路径显式处理 Process.Kill 返回值）、network **v0.19.1**（sshx 握手失败路径 Close 错误并入原始错误）、redisx **v0.27.1**（distlock discardStateLocked 直接调用 cleanup）、etcdx **v0.7.2**（Registrar.Close 用 sync.Once 一次性置 closed，保留失败条目重试）、kitex/nacosgov **v0.2.4**（GovernanceConfig.closed 改 atomic.Bool + CompareAndSwap 幂等支持重订阅复位）；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块，其余组合与 v0.16.9 一致）
