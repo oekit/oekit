@@ -44,7 +44,7 @@ require (
 	github.com/oekit/registry v0.12.0
 	github.com/oekit/registry/nacos v0.4.2
 	github.com/oekit/registry/nacosimpl v0.3.4
-	github.com/oekit/timertask v0.6.4
+	github.com/oekit/timertask v0.6.5
 	github.com/oekit/timertask/redis v0.5.1
 	github.com/oekit/tracing v0.10.0
 	github.com/oekit/tracing/gormotel v0.1.1
