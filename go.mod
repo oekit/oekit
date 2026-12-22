@@ -12,7 +12,7 @@ require (
 	github.com/oekit/core v0.25.0
 	github.com/oekit/core/transport/hertzbridge v0.1.2
 	github.com/oekit/data v0.31.0
-	github.com/oekit/etcdx v0.7.1
+	github.com/oekit/etcdx v0.7.2
 	github.com/oekit/gormx v0.22.0
 	github.com/oekit/hertz v0.22.1
 	github.com/oekit/hertz/crudh v0.2.0
@@ -26,7 +26,7 @@ require (
 	github.com/oekit/kitex v0.13.0
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.1
 	github.com/oekit/kitex/istio v0.7.1
-	github.com/oekit/kitex/nacosgov v0.2.3
+	github.com/oekit/kitex/nacosgov v0.2.4
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.19
 	github.com/oekit/logx v0.19.0
 	github.com/oekit/logx/hertzlog v0.2.1
@@ -35,12 +35,12 @@ require (
 	github.com/oekit/logx/sink v0.1.4
 	github.com/oekit/metrics v0.8.0
 	github.com/oekit/middleware v0.34.1
-	github.com/oekit/network v0.19.0
+	github.com/oekit/network v0.19.1
 	github.com/oekit/nns v0.18.0
 	github.com/oekit/nns-endpoint v0.7.0
 	github.com/oekit/nns/nacos v0.3.0
-	github.com/oekit/pkg v0.88.0
-	github.com/oekit/redisx v0.27.0
+	github.com/oekit/pkg v0.88.1
+	github.com/oekit/redisx v0.27.1
 	github.com/oekit/registry v0.12.1
 	github.com/oekit/registry/nacos v0.4.2
 	github.com/oekit/registry/nacosimpl v0.3.5
