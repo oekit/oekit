@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.15.14] — 2026-12-22
+
+- chore(bom): 快照 v0.15.14——兼容清仓波入账：pkg **v0.86.0**（BREAKING：删 slicex.First、stringx 重复特化 Contains/Filter/Remove/Union，pkg/sse ctx-only 收口，PanicError 增 Task 字段作为全矩阵唯一 panic 载体）、logx **v0.17.0**（BREAKING：NewStdLogger/NewHlogLogger 统一函数选项；hlog v0.2.0）、core **v0.24.0**（BREAKING：App 收口 AddResourceTimeout、chain.PanicError 归并 pkg 单源、GetPodIP 改 (string,error) fail-closed）、concurrency **v0.53.0**（BREAKING：breaker 旧回调清零、async.PanicError 别名 pkg 单源、retry/httpx.ParseRetryAfter 删除；gopool Close 后 ErrPoolClosed；batch Flush 串行化）、tracing **v0.9.0**（BREAKING：删 OpenTracing 过渡开关）、metrics **v0.6.0**（BREAKING：resilience caller 显式参数）、authx **v0.22.0**（BREAKING：Validator 并入 ValidateVarNamed）、gormx **v0.20.0**（BREAKING：删旧非事务钩子/WithNotFoundErr，tenant fail-closed）、redisx **v0.25.0**（BREAKING：删 legacy JSON null 兼容路径，distlock 空前缀统一）、registry **v0.12.0**（BREAKING：ParseAddr 的 GetPodIP 错误传播）、etcdx **v0.6.0**（BREAKING：删 ErrNotOwner 别名）、data **v0.30.0**（BREAKING：cached/twolevel 构造期 fail-fast）、httpx **v0.18.0**（BREAKING：规范化 selector 名/fail-closed 端点解析）、network **v0.18.0**（BREAKING：conn 写 deadline fail-closed/sshx Retry 零值语义）、middleware **v0.33.0**（BREAKING：删 SmartRBAC 裸头兼容档/TrustLoopback fail-closed/兼容响应头/别名）、nns **v0.16.0**（BREAKING：删 WithLocalConfigOptional/GetPodIP 错误传播）、nns-endpoint **v0.6.0**（BREAKING：NewGRPCPool 非变长/规范 selector）、workflow **v0.13.0**（BREAKING：UnboundedConcurrency=-1 零值 panic/Switch 快照）、kitex **v0.13.0**（BREAKING：chainmw 返回 endpoint.Middleware 修复/ResolverOption 删除）、hertz **v0.21.0**（BREAKING：crudh 删旧行为开关/sse ctx-only 适配；crudh v0.2.0）全部入账；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块）与 BREAKING 索引
+
 ## [v0.15.12] — 2026-12-20
 
 - chore(bom): 快照 v0.15.12——hertz **v0.20.0** 入账（WithReadyProbeAddr 探活地址覆盖选项，hertz#518；并行会话发版）。gen_matrix_go 重生成 matrix.go（46 模块）。
