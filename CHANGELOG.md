@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.15.17] — 2026-12-22
+
+- chore(bom): 快照 v0.15.17——整体重生成修正 breaking 索引：v0.15.16 快照的模块版本指针已追平 gormx **v0.21.1**（代码模式门禁 R4a/R2 收口：openconfig Option→ConfigOption、tenant AddError 返回值显式判空）与 timertask **v0.6.5**（并行会话 @every 相位对齐发版），但生成时未同步 round-1/round-2 的 CHANGELOG breaking 条目；本版从各仓最新 CHANGELOG 全量重生成 matrix.go（46 模块），补齐 pkg **v0.87.0**、logx **v0.18.0**/hlog **v0.3.0**、concurrency **v0.54.0**、authx **v0.23.0**、gormx **v0.21.0**、redisx **v0.26.0**、tracing **v0.10.0**、metrics **v0.7.0**、workflow **v0.14.0**、etcdx **v0.7.0**、middleware **v0.34.0**、nns **v0.17.0**、hertz **v0.22.0** 等破坏性索引，go.mod 指针不变。
+
 ## [v0.15.15] — 2026-12-22
 
 - chore(bom): 快照 v0.15.15——深挖修复波入账：pkg **v0.87.0**（BREAKING：pagination Walk/WalkEach 统一分页内核、envx 白名单严格校验改 error、webhook HMAC 仅 SHA-256/384/512、kv LocalStore.Close(ctx) error + ErrClosed、procx RunDetailed 逃逸感知 terminateTree + RunRequest.Grace）、logx **v0.18.0**（BREAKING：WithFilter 基座缺 AttrKeyMasker 构造期 panic；hlog **v0.3.0** WithGroup 真组前缀）、concurrency **v0.54.0**（KeyedLimiter Get factory 移出注册表锁防死锁 + nil factory 构造 panic）、authx **v0.23.0**（jwt 删除不可达 MapClaims 回退）、gormx **v0.21.0**（BREAKING：默认日志级别 Info→Warn、OpenMySQLCluster 副本池参数构造 fail-fast、OpenOption 单源解析）、redisx **v0.26.0**（kv WRONGTYPE 改用 redis.HasErrorPrefix）、tracing **v0.10.0**（Insecure/https 冲突构造 fail-fast + OTLP/HTTP endpoint 单次 url.Parse 守卫）、metrics **v0.7.0**（CircuitState 非法值输出 invalid + Init 冲突 WithRegistry stderr WARN）、workflow **v0.14.0**（BREAKING：Hook.After 返回 error 并聚合进 safeRun）、etcdx **v0.7.0**（BREAKING：distlock 显式空/纯斜杠前缀构造 fail-fast）、middleware **v0.34.0**（BREAKING：ResponseMiddleware 删除顶层 code JSON 嗅探，改显式已包装标记）、nns **v0.17.0**（BREAKING：删除零消费本地元数据 API）、hertz **v0.22.0**（StaticFSHandler prefix 目录缺失/非目录构造期 panic）全部入账；另全矩阵 14 仓地板追平 + 13 仓 README/AGENTS 版本行 doc_wave 同步；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块）
