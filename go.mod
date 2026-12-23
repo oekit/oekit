@@ -14,7 +14,7 @@ require (
 	github.com/oekit/data v0.31.1
 	github.com/oekit/etcdx v0.7.2
 	github.com/oekit/gormx v0.22.0
-	github.com/oekit/hertz v0.22.1
+	github.com/oekit/hertz v0.22.2
 	github.com/oekit/hertz/crudh v0.2.0
 	github.com/oekit/hertz/health/redischeck v0.1.2
 	github.com/oekit/hertz/hertzotel v0.1.3
@@ -39,7 +39,7 @@ require (
 	github.com/oekit/nns v0.18.0
 	github.com/oekit/nns-endpoint v0.7.0
 	github.com/oekit/nns/nacos v0.3.0
-	github.com/oekit/pkg v0.88.1
+	github.com/oekit/pkg v0.89.0
 	github.com/oekit/redisx v0.27.1
 	github.com/oekit/registry v0.12.1
 	github.com/oekit/registry/nacos v0.4.2
