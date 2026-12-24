@@ -20,7 +20,7 @@ require (
 	github.com/oekit/hertz/hertzotel v0.1.3
 	github.com/oekit/hertz/hertztracer v0.1.3
 	github.com/oekit/hertz/render v0.1.3
-	github.com/oekit/hertz/validatorh v0.1.2
+	github.com/oekit/hertz/validatorh v0.2.0
 	github.com/oekit/httpx v0.19.0
 	github.com/oekit/k8s v0.3.8
 	github.com/oekit/kitex v0.14.0
