@@ -14,7 +14,7 @@ require (
 	github.com/oekit/data v0.31.1
 	github.com/oekit/etcdx v0.7.2
 	github.com/oekit/gormx v0.22.0
-	github.com/oekit/hertz v0.22.2
+	github.com/oekit/hertz v0.22.3
 	github.com/oekit/hertz/crudh v0.2.0
 	github.com/oekit/hertz/health/redischeck v0.1.2
 	github.com/oekit/hertz/hertzotel v0.1.3
@@ -23,7 +23,7 @@ require (
 	github.com/oekit/hertz/validatorh v0.1.2
 	github.com/oekit/httpx v0.19.0
 	github.com/oekit/k8s v0.3.8
-	github.com/oekit/kitex v0.13.0
+	github.com/oekit/kitex v0.14.0
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.1
 	github.com/oekit/kitex/istio v0.7.1
 	github.com/oekit/kitex/nacosgov v0.2.4
