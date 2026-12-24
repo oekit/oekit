@@ -3,6 +3,18 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.18.2] — 2026-12-25
+
+- chore(bom): 快照 v0.18.2——**版本线自 v0.16.21 跃迁至 v0.18.2**（点名词发），并补齐 v0.16.12~21 十个 tag 缺失的 CHANGELOG 版本节（changelog_tag_snapshot_gate 只拦最新 tag，历史空洞一并在此摘要）。组合增量（相对上一文档化快照 v0.16.11）：
+  - pkg **v0.90.0**（procx Run/RunDetailed 树终止装配与退出清组收编单源 + RunWithRetry 累计推进等后续补丁；cache 9 接口收编设计评审开单 #839）
+  - timertask/redis **v0.5.3**（canonicalMember 保留负 MaxRetry 三态——显式不重试不再被烤成后端默认，#425/#426；随附 wire 兼容 golden 测试）
+  - hertz **v0.22.3**（/metrics 桥请求头全量透传给 promhttp + health traceIDFrom 单源收编，#548；官方 adaptor.HertzHandler 经 ut 实测否决收编，trade-off 记桥内注释）
+  - hertz/validatorh **v0.2.0**（EngineOption 引擎级校验器接线——authx validate tag 经 WithCustomValidatorFunc 注引擎，裸绑定调用点统一口径；实测踩中并钉住 MakeValidatorFunc reflect.Value 装箱契约陷阱）
+  - kitex **v0.14.0 / v0.14.1**（istio 聚合 xDS Suite 路由/发现/熔断/重试一次接入 + 服务端限流热更；kitexotel 遗留传播面 Deprecated 化；kitexmeta 透传缺省传输统一 TTHeaderFramed #503；AGENTS 版本行对齐）
+  - kitex/nacosgov **v0.2.5**（degradation 类别——Nacos 配置驱动 client.WithFallback 热更，#495/#499）
+  - kitexotel **v0.7.20**（并行发版入账）
+  - v0.16.12~21 快照序列说明：#436~#458 期间 pkg v0.89.1/v0.90.0、timertask/redis v0.5.3、hertz v0.22.2/3、validatorh v0.2.0、kitex v0.14.x 等相继入账，其中 v0.16.17~20 四个 tag 快照因 bom-follow 陈旧 tag 视图缺陷（#457，已自愈闭环）缺 validatorh v0.2.0 与 kitex v0.14.1——以本版为准。
+
 ## [v0.16.11] — 2026-12-23
 
 - chore(bom): 快照 v0.16.11——data **v0.31.1** 补丁入账（data/cache 门面转发 pkg v0.88.0 新增哨兵 ErrInvalidationGuardUnsupported，修复 audit 壳同步门禁）；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块，其余组合与 v0.16.10 一致）
