@@ -27,7 +27,7 @@ require (
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.1
 	github.com/oekit/kitex/istio v0.7.1
 	github.com/oekit/kitex/nacosgov v0.2.5
-	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.19
+	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.20
 	github.com/oekit/logx v0.19.0
 	github.com/oekit/logx/hertzlog v0.2.1
 	github.com/oekit/logx/hlog v0.3.0
