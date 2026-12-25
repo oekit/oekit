@@ -4,7 +4,7 @@ go 1.26.0
 
 // ---- oekit BOM：矩阵兼容快照的地板 require（勿手改/勿 tidy，见 README）----
 require (
-	github.com/oekit/authx v0.24.0
+	github.com/oekit/authx v0.25.0
 	github.com/oekit/bootstrap v0.9.2
 	github.com/oekit/bootstrap/nacos v0.3.29
 	github.com/oekit/bootstrap/obs v0.2.29
