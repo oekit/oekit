@@ -49,5 +49,5 @@ require (
 	github.com/oekit/tracing v0.11.0
 	github.com/oekit/tracing/gormotel v0.1.1
 	github.com/oekit/tracing/redisotel v0.1.1
-	github.com/oekit/workflow v0.14.0
+	github.com/oekit/workflow v0.14.1
 )
