@@ -3,6 +3,27 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.18.7] — 2026-12-27
+
+- chore(bom): 快照 v0.18.7——pkg **v0.92.0 → v0.93.0**（pkg/pii.normalizeForDetect 非法 UTF-8 越界 panic 修复，Detect/Apply 全路径，#912）；其余 45 模块组合与 v0.18.6 一致；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块）。
+
+## [v0.18.6] — 2026-12-26
+
+- chore(bom): 快照 v0.18.6——12 模块补丁入账：pkg **v0.91.0 → v0.92.0**（procfs ParsePressure 暴露 PSI avg60 并纳入必填键校验）、bootstrap **v0.9.4**（WorkerManager.AddTicker/AddOnce 拒绝 nil fn 返回 ErrNilTask）、concurrency **v0.55.2**（retry 测试去 flaky）、core **v0.25.2**（探活超时错误链竞态：deadline 截断的 i/o timeout 不再覆盖真实 dial 根因）、gormx **v0.22.2**（tenant.Row() 无租户 ctx fail-closed 不再返回 nil *sql.Row）、httpx **v0.19.2**（resolver 用例 flaky 修复，#427）、kitex/istio **v0.7.2**（依赖地板对齐 concurrency v0.23.2）、kitex/cmd/thrift2openapi **v0.1.2**（istio InitXDS sync.Once 钉死首调错误 #514 + bool/enum 默认值）、logx/hlog **v0.3.1**（奇数 kv 尾键组前缀，消除与 std/slog 后端 schema 分叉）、network **v0.19.2**（conn.NewManager 补 nil after 构造期 fail-fast）、registry/nacosimpl **v0.3.6**（Subscribe 取消清理不再用裸 Background 拖住调用方）、timertask/redis **v0.5.4**（回投 member 字节稳定 + retry_count 迁 hash #188）；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块）。
+
+## [v0.18.5] — 2026-12-26
+
+- chore(bom): 快照 v0.18.5——21 模块补丁波入账：workflow **v0.14.1**（流程自引用/并发互加死锁在 Add/Case 装配期显式拒绝，#262）、pkg **v0.91.0**（cache Checker 共享刷新上界与 GenerationSnapshot 墓碑压缩修复、新增 TenantKeyHash、procx WaitOrKill 等）、authx **v0.25.1**（authz Kick 合成批失败/长度违约释放会话 ID 锁、过期索引原子比较删除、jwt/jwks 修复）、bootstrap **v0.9.3**（RunServerCore 探活协程内联 recover+日志+RequestShutdown，#423）、concurrency **v0.55.1**（gopool 跟随 async 全局 panic handler、timewheel 自续订死锁、window 时钟回拨、shedding 负/零 RT）、core **v0.25.1**（lifecycle 探活总超时截断错误链丢失修复、config 占位符展开拒载修复）、data **v0.32.1**（twolevel NoBackgroundSweep 过期 L1 条目回收、cached Get 修复）、etcdx **v0.7.3**（Health/HealthDetail 零探测错误文案对齐，#345）、gormx **v0.22.1**（Row()/Rows() 补挂租户回调、批量 slice/map Create reflect panic 修复）、hertz **v0.22.4**（health timedOut 判定收口，#556）、httpx **v0.19.1**（头名/头值 RFC 7230 构造期校验、ctx 截止约束在途请求、熔断拒绝不惩罚 p2c 健康节点，#420-#422）、k8s **v0.3.9**（InsecureSkipTLSVerify 下沉 ConfigOverrides 并清 CA，#256）、kitex **v0.14.2**（dualcontract 匿名 struct 形状漂移漏报修复、thrift2openapi bool/enum 默认值与路径模板反向校验）、logx **v0.19.1**（slog JSON 降级同名用户字段丢失与 _renamed 标记、hlog 奇数 kv 尾键组前缀）、metrics **v0.8.1**（sharedGuards 改 weak.Pointer + runtime.AddCleanup，#231）、middleware **v0.34.2**（Fail 不再把 BizCode=0 渲染成成功信封、ResponseMiddleware Content-Type 媒体解析）、nns **v0.18.1**（watchRegister 补偿取消带超时，#405）、redisx **v0.27.2**（ReplicaPicker 拒绝 nil 从库并拷贝快照，#418-#419）、registry **v0.12.2**（configbridge 派发锁窗口丢失与新旧 relay 并发投递代数校验）、timertask **v0.6.7**（cron 优雅停机不误取消在飞 Executor ctx、Remove 撤销已排定接管重试）、tracing **v0.11.1**（gRPC Endpoint 校验拦 fragment、Provider.Shutdown(nil) panic，#325-#326）；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块）。
+
+## [v0.18.4] — 2026-12-26
+
+- chore(bom): 快照 v0.18.4——整体重生成修复 v0.18.3 的 breaking 索引陈旧（v0.18.3 生成时模块克隆陈旧，漏收 53 条各仓 CHANGELOG breaking 条目：pkg v0.87.0/v0.86.0、logx v0.19.0/v0.18.0/v0.17.0、hlog v0.3.0/v0.2.0、concurrency v0.55.0、core v0.24.0、gormx v0.20.0/v0.18.0、data/httpx/nns/middleware/hertz crudh/kitex 等；CI#944 实录红「oekit BOM 陈旧：matrix.go」）。用全新克隆的模块仓 + 钉定 matrix-tools ref 重生成：46 模块版本与 go.mod 地板均与 v0.18.3 一致，只补回 breaking 索引（538 条，恢复 v0.18.2 口径）。
+
+## [v0.18.3] — 2026-12-25
+
+- chore(bom): 快照 v0.18.3——authx **v0.24.0 → v0.25.0**（authz StoreRegistry 热路径继续收口 Redis 往返：Kick 抢锁+读快照+TTL、重抢锁+复读主键、下线清理），其余 45 模块与 v0.18.2 一致；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块）。
+- ⚠️ 已知缺陷：本版生成环境模块克隆陈旧，matrix.go 的 breaking 索引丢失 53 条历史条目；下一版 v0.18.4 以全新克隆重生成修复（模块版本不变），引用 breaking 索引请以 v0.18.4 及之后为准。
+
 ## [v0.18.2] — 2026-12-25
 
 - chore(bom): 快照 v0.18.2——**版本线自 v0.16.21 跃迁至 v0.18.2**（点名词发），并补齐 v0.16.12~21 十个 tag 缺失的 CHANGELOG 版本节（changelog_tag_snapshot_gate 只拦最新 tag，历史空洞一并在此摘要）。组合增量（相对上一文档化快照 v0.16.11）：
