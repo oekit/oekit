@@ -8,12 +8,12 @@ require (
 	github.com/oekit/bootstrap v0.9.4
 	github.com/oekit/bootstrap/nacos v0.3.29
 	github.com/oekit/bootstrap/obs v0.2.29
-	github.com/oekit/concurrency v0.55.2
-	github.com/oekit/core v0.25.2
+	github.com/oekit/concurrency v0.55.3
+	github.com/oekit/core v0.25.3
 	github.com/oekit/core/transport/hertzbridge v0.1.2
-	github.com/oekit/data v0.32.1
+	github.com/oekit/data v0.33.0
 	github.com/oekit/etcdx v0.7.3
-	github.com/oekit/gormx v0.22.2
+	github.com/oekit/gormx v0.22.4
 	github.com/oekit/hertz v0.22.4
 	github.com/oekit/hertz/crudh v0.2.0
 	github.com/oekit/hertz/health/redischeck v0.1.2
@@ -21,14 +21,14 @@ require (
 	github.com/oekit/hertz/hertztracer v0.1.3
 	github.com/oekit/hertz/render v0.1.3
 	github.com/oekit/hertz/validatorh v0.2.0
-	github.com/oekit/httpx v0.19.2
+	github.com/oekit/httpx v0.20.1
 	github.com/oekit/k8s v0.3.9
-	github.com/oekit/kitex v0.14.2
+	github.com/oekit/kitex v0.15.0
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.2
 	github.com/oekit/kitex/istio v0.7.2
 	github.com/oekit/kitex/nacosgov v0.2.5
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.20
-	github.com/oekit/logx v0.19.1
+	github.com/oekit/logx v0.19.2
 	github.com/oekit/logx/hertzlog v0.2.1
 	github.com/oekit/logx/hlog v0.3.1
 	github.com/oekit/logx/kitexlog v0.1.14
@@ -39,14 +39,14 @@ require (
 	github.com/oekit/nns v0.18.1
 	github.com/oekit/nns-endpoint v0.7.0
 	github.com/oekit/nns/nacos v0.3.0
-	github.com/oekit/pkg v0.93.0
+	github.com/oekit/pkg v0.93.1
 	github.com/oekit/redisx v0.27.2
 	github.com/oekit/registry v0.12.2
 	github.com/oekit/registry/nacos v0.4.2
 	github.com/oekit/registry/nacosimpl v0.3.6
 	github.com/oekit/timertask v0.6.7
-	github.com/oekit/timertask/redis v0.5.4
-	github.com/oekit/tracing v0.11.1
+	github.com/oekit/timertask/redis v0.5.5
+	github.com/oekit/tracing v0.11.2
 	github.com/oekit/tracing/gormotel v0.1.1
 	github.com/oekit/tracing/redisotel v0.1.1
 	github.com/oekit/workflow v0.14.1
