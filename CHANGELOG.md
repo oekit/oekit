@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.18.8] — 2026-12-27
+
+- chore(bom): 快照 v0.18.8——10 模块版本入账：concurrency **v0.55.2 → v0.55.3**（ratelimit/loop/budget/breaker 深挖审计修复 #556–#563）、core **v0.25.2 → v0.25.3**（ValidateTags 浮点 range 拒 NaN #385）、data **v0.32.1 → v0.33.0**（门面转发 RedisMode 常量与 TenantKeyHash #479 #480）、gormx **v0.22.2 → v0.22.4**（Or 跨租户旁路 + 构造器 nil db fail-loud #426 #427；SQL 脱敏函数调用值整体掩码 #431）、httpx **v0.19.2 → v0.20.1**（ConsistentHash done hook + FormCodec slice 空白保真 #432 #433；WithRetryConfig 负值构造期报错 #438）、kitex **v0.14.2 → v0.15.0**（BizError 感知熔断分类 additive #522）、logx **v0.19.1 → v0.19.2**（WithGroup 脱敏/ExtractTrace panic 隔离/printf 对齐 #339–#341）、pkg **v0.93.0 → v0.93.1**（procx MaxStdout 负值 fail-fast #929）、timertask/redis **v0.5.4 → v0.5.5**（停机回投保留 MaxRetry=-1 #444）、tracing **v0.11.1 → v0.11.2**（UUID 折叠/端点空白/秒级上界 #331–#333）；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块）。
+
 ## [v0.18.7] — 2026-12-27
 
 - chore(bom): 快照 v0.18.7——pkg **v0.92.0 → v0.93.0**（pkg/pii.normalizeForDetect 非法 UTF-8 越界 panic 修复，Detect/Apply 全路径，#912）；其余 45 模块组合与 v0.18.6 一致；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块）。
