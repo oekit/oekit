@@ -13,28 +13,28 @@ require (
 	github.com/oekit/core/transport/hertzbridge v0.1.2
 	github.com/oekit/data v0.33.0
 	github.com/oekit/etcdx v0.7.3
-	github.com/oekit/gormx v0.22.4
-	github.com/oekit/hertz v0.22.4
+	github.com/oekit/gormx v0.22.5
+	github.com/oekit/hertz v0.22.5
 	github.com/oekit/hertz/crudh v0.2.0
 	github.com/oekit/hertz/health/redischeck v0.1.2
-	github.com/oekit/hertz/hertzotel v0.1.3
+	github.com/oekit/hertz/hertzotel v0.1.4
 	github.com/oekit/hertz/hertztracer v0.1.3
 	github.com/oekit/hertz/render v0.1.3
 	github.com/oekit/hertz/validatorh v0.2.0
 	github.com/oekit/httpx v0.20.1
 	github.com/oekit/k8s v0.3.9
-	github.com/oekit/kitex v0.15.0
+	github.com/oekit/kitex v0.15.1
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.2
 	github.com/oekit/kitex/istio v0.7.2
-	github.com/oekit/kitex/nacosgov v0.2.5
+	github.com/oekit/kitex/nacosgov v0.2.6
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.20
 	github.com/oekit/logx v0.19.2
 	github.com/oekit/logx/hertzlog v0.2.1
 	github.com/oekit/logx/hlog v0.3.1
 	github.com/oekit/logx/kitexlog v0.1.14
 	github.com/oekit/logx/sink v0.1.4
-	github.com/oekit/metrics v0.8.1
-	github.com/oekit/middleware v0.34.2
+	github.com/oekit/metrics v0.8.2
+	github.com/oekit/middleware v0.34.3
 	github.com/oekit/network v0.19.2
 	github.com/oekit/nns v0.18.1
 	github.com/oekit/nns-endpoint v0.7.0
