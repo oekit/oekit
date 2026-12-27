@@ -54,6 +54,42 @@ jobs:
             exit 1
           fi
           echo "✓ tag $TAG 与 matrix.go Version $version 一致"
+      - name: CHANGELOG 最新版本节必须与快照 Version 一致（oekit/oekit#467）
+        # v0.18.3–v0.18.7 五个已发布 tag 的快照 CHANGELOG 顶部停在 v0.18.2：
+        # BOM bump 只重生成 matrix.go / go.mod，无人把版本节写进 CHANGELOG，而
+        # tag 不可删改 ⇒ 版本节只能回填 main。本步把「下一版再漏」堵在 PR/主分支面：
+        #   · 取 matrix.go 的 const Version（快照自身版本）；
+        #   · CHANGELOG.md 的第一个 `## [` 段头必须就是该版本段。
+        # tag 推送时「Tag 必须与快照 Version 一致」+ 本步一起保证 tag 快照含本节
+        # （tag 快照 == 该提交检出；matrix-tools 的 changelog_tag_snapshot_gate 查
+        # 的是不可变的 tag 快照面，历史缺段无法靠 main 修绿，故不在此重复调用）。
+        run: |
+          set -euo pipefail
+          version=$(python3 - <<'PY'
+          import re, sys
+          text = open('matrix.go', encoding='utf-8').read()
+          match = re.search(r'(?m)^const Version = "(v[^"]+)"$', text)
+          if not match:
+              sys.exit('matrix.go 缺少可解析的 const Version')
+          print(match.group(1))
+          PY
+          )
+          top=$(python3 - <<'PY'
+          import re, sys
+          for line in open('CHANGELOG.md', encoding='utf-8'):
+              match = re.match(r'^## \[([^\]]+)\]', line)
+              if match:
+                  print(match.group(1))
+                  break
+          else:
+              sys.exit('CHANGELOG.md 缺少任何版本节（## [vX.Y.Z]）')
+          PY
+          )
+          if [ "$top" != "$version" ]; then
+            echo "::error::CHANGELOG.md 顶部版本节是 ${top}，与 matrix.go 快照 Version ${version} 不一致——BOM bump 必须同步写 CHANGELOG 版本节（oekit/oekit#467）；已发布 tag 快照不可改，回填 main"
+            exit 1
+          fi
+          echo "✓ CHANGELOG 顶部版本节 $top 与快照 Version $version 一致"
       - uses: actions/setup-go@v7
         with:
           go-version: '1.26'
