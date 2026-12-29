@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.18.12] — 2026-12-29
+
+- chore(bom): 快照 v0.18.12——8 个模块版本入账：bootstrap **v0.9.5 → v0.9.6**、concurrency **v0.55.5 → v0.55.6**、k8s **v0.3.9 → v0.3.10**、network **v0.19.3 → v0.19.4**、nns **v0.19.0 → v0.19.1**、nns-endpoint **v0.7.0 → v0.7.1**、timertask **v0.6.8 → v0.6.9**、timertask/redis **v0.5.6 → v0.5.7**；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块）。
+
 ## [v0.18.11] — 2026-12-28
 
 - chore(bom): 快照 v0.18.11——16 个模块版本入账：authx **v0.25.1 → v0.26.0**、concurrency **v0.55.4 → v0.55.5**、core **v0.25.4 → v0.25.5**、gormx **v0.22.6 → v0.23.0**、hertz **v0.22.6 → v0.22.7**、httpx **v0.20.2 → v0.21.0**、kitex **v0.15.1 → v0.15.2**、kitex/nacosgov **v0.2.6 → v0.2.7**、logx **v0.19.3 → v0.20.0**、logx/hlog **v0.3.1 → v0.3.2**、metrics **v0.8.2 → v0.8.3**、middleware **v0.34.4 → v0.34.5**、nns **v0.18.2 → v0.19.0**、pkg **v0.93.2 → v0.94.0**、redisx **v0.27.3 → v0.27.4**、workflow **v0.14.2 → v0.14.3**；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块）。
