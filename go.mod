@@ -5,10 +5,10 @@ go 1.26.0
 // ---- oekit BOM：矩阵兼容快照的地板 require（勿手改/勿 tidy，见 README）----
 require (
 	github.com/oekit/authx v0.26.0
-	github.com/oekit/bootstrap v0.9.5
+	github.com/oekit/bootstrap v0.9.6
 	github.com/oekit/bootstrap/nacos v0.3.29
 	github.com/oekit/bootstrap/obs v0.2.29
-	github.com/oekit/concurrency v0.55.5
+	github.com/oekit/concurrency v0.55.6
 	github.com/oekit/core v0.25.5
 	github.com/oekit/core/transport/hertzbridge v0.1.2
 	github.com/oekit/data v0.33.1
@@ -22,7 +22,7 @@ require (
 	github.com/oekit/hertz/render v0.1.3
 	github.com/oekit/hertz/validatorh v0.2.0
 	github.com/oekit/httpx v0.21.0
-	github.com/oekit/k8s v0.3.9
+	github.com/oekit/k8s v0.3.10
 	github.com/oekit/kitex v0.15.2
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.2
 	github.com/oekit/kitex/istio v0.7.2
@@ -35,17 +35,17 @@ require (
 	github.com/oekit/logx/sink v0.1.4
 	github.com/oekit/metrics v0.8.3
 	github.com/oekit/middleware v0.34.5
-	github.com/oekit/network v0.19.3
-	github.com/oekit/nns v0.19.0
-	github.com/oekit/nns-endpoint v0.7.0
+	github.com/oekit/network v0.19.4
+	github.com/oekit/nns v0.19.1
+	github.com/oekit/nns-endpoint v0.7.1
 	github.com/oekit/nns/nacos v0.3.0
 	github.com/oekit/pkg v0.94.0
 	github.com/oekit/redisx v0.27.4
 	github.com/oekit/registry v0.12.2
 	github.com/oekit/registry/nacos v0.4.2
 	github.com/oekit/registry/nacosimpl v0.3.6
-	github.com/oekit/timertask v0.6.8
-	github.com/oekit/timertask/redis v0.5.6
+	github.com/oekit/timertask v0.6.9
+	github.com/oekit/timertask/redis v0.5.7
 	github.com/oekit/tracing v0.11.2
 	github.com/oekit/tracing/gormotel v0.1.1
 	github.com/oekit/tracing/redisotel v0.1.1
