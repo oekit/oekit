@@ -21,7 +21,7 @@ require (
 	github.com/oekit/hertz/hertztracer v0.1.3
 	github.com/oekit/hertz/render v0.1.3
 	github.com/oekit/hertz/validatorh v0.2.0
-	github.com/oekit/httpx v0.21.1
+	github.com/oekit/httpx v0.21.2
 	github.com/oekit/k8s v0.3.10
 	github.com/oekit/kitex v0.15.3
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.2
@@ -34,12 +34,12 @@ require (
 	github.com/oekit/logx/kitexlog v0.1.14
 	github.com/oekit/logx/sink v0.1.4
 	github.com/oekit/metrics v0.8.4
-	github.com/oekit/middleware v0.34.6
+	github.com/oekit/middleware v0.34.7
 	github.com/oekit/network v0.19.4
-	github.com/oekit/nns v0.19.1
+	github.com/oekit/nns v0.19.2
 	github.com/oekit/nns-endpoint v0.7.2
 	github.com/oekit/nns/nacos v0.3.0
-	github.com/oekit/pkg v0.94.2
+	github.com/oekit/pkg v0.94.3
 	github.com/oekit/redisx v0.27.6
 	github.com/oekit/registry v0.12.3
 	github.com/oekit/registry/nacos v0.4.2
