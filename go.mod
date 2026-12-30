@@ -4,7 +4,7 @@ go 1.26.0
 
 // ---- oekit BOM：矩阵兼容快照的地板 require（勿手改/勿 tidy，见 README）----
 require (
-	github.com/oekit/authx v0.26.1
+	github.com/oekit/authx v0.26.2
 	github.com/oekit/bootstrap v0.9.6
 	github.com/oekit/bootstrap/nacos v0.3.29
 	github.com/oekit/bootstrap/obs v0.2.29
@@ -13,7 +13,7 @@ require (
 	github.com/oekit/core/transport/hertzbridge v0.1.2
 	github.com/oekit/data v0.33.1
 	github.com/oekit/etcdx v0.7.4
-	github.com/oekit/gormx v0.23.2
+	github.com/oekit/gormx v0.23.3
 	github.com/oekit/hertz v0.22.8
 	github.com/oekit/hertz/crudh v0.2.0
 	github.com/oekit/hertz/health/redischeck v0.1.2
@@ -23,7 +23,7 @@ require (
 	github.com/oekit/hertz/validatorh v0.2.0
 	github.com/oekit/httpx v0.21.1
 	github.com/oekit/k8s v0.3.10
-	github.com/oekit/kitex v0.15.2
+	github.com/oekit/kitex v0.15.3
 	github.com/oekit/kitex/cmd/thrift2openapi v0.1.2
 	github.com/oekit/kitex/istio v0.7.2
 	github.com/oekit/kitex/nacosgov v0.2.7
@@ -33,14 +33,14 @@ require (
 	github.com/oekit/logx/hlog v0.3.2
 	github.com/oekit/logx/kitexlog v0.1.14
 	github.com/oekit/logx/sink v0.1.4
-	github.com/oekit/metrics v0.8.3
+	github.com/oekit/metrics v0.8.4
 	github.com/oekit/middleware v0.34.6
 	github.com/oekit/network v0.19.4
 	github.com/oekit/nns v0.19.1
-	github.com/oekit/nns-endpoint v0.7.1
+	github.com/oekit/nns-endpoint v0.7.2
 	github.com/oekit/nns/nacos v0.3.0
-	github.com/oekit/pkg v0.94.1
-	github.com/oekit/redisx v0.27.5
+	github.com/oekit/pkg v0.94.2
+	github.com/oekit/redisx v0.27.6
 	github.com/oekit/registry v0.12.3
 	github.com/oekit/registry/nacos v0.4.2
 	github.com/oekit/registry/nacosimpl v0.3.7

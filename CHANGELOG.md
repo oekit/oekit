@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.18.14] — 2026-12-30
+
+- chore(bom): 快照 v0.18.14——7 个模块版本入账：authx **v0.26.1 → v0.26.2**、gormx **v0.23.2 → v0.23.3**、kitex **v0.15.2 → v0.15.3**、metrics **v0.8.3 → v0.8.4**、nns-endpoint **v0.7.1 → v0.7.2**、pkg **v0.94.1 → v0.94.2**、redisx **v0.27.5 → v0.27.6**；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块）。
+
 ## [v0.18.13] — 2026-12-29
 
 - chore(bom): 快照 v0.18.13——12 个模块版本入账：authx **v0.26.0 → v0.26.1**、concurrency **v0.55.6 → v0.55.7**、gormx **v0.23.0 → v0.23.2**、hertz **v0.22.7 → v0.22.8**、httpx **v0.21.0 → v0.21.1**、logx **v0.20.0 → v0.20.1**、middleware **v0.34.5 → v0.34.6**、pkg **v0.94.0 → v0.94.1**、redisx **v0.27.4 → v0.27.5**、registry **v0.12.2 → v0.12.3**、registry/nacosimpl **v0.3.6 → v0.3.7**、timertask **v0.6.9 → v0.6.10**；gen_matrix_go 重新生成 go.mod + matrix.go（46 模块）。
