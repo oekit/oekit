@@ -28,7 +28,7 @@ oekit 是一套按能力分层的独立 Go 模块矩阵：**23 个活跃模块�
 | 数据访问 | [gormx](https://github.com/oekit/gormx) · [redisx](https://github.com/oekit/redisx) · [etcdx](https://github.com/oekit/etcdx) · [data](https://github.com/oekit/data) · [timertask](https://github.com/oekit/timertask) |
 | 通信 · 服务治理 | [httpx](https://github.com/oekit/httpx) · [nns-endpoint](https://github.com/oekit/nns-endpoint) · [network](https://github.com/oekit/network) · [nns](https://github.com/oekit/nns) · [registry](https://github.com/oekit/registry) |
 | 可观测性 | [tracing](https://github.com/oekit/tracing) · [metrics](https://github.com/oekit/metrics) |
-| 基础库 | [pkg](https://github.com/oekit/pkg)（44 合 1）· [concurrency](https://github.com/oekit/concurrency) · [logx](https://github.com/oekit/logx)（统一日志门面，零依赖地基）· [core](https://github.com/oekit/core) · [authx](https://github.com/oekit/authx)（标识与校验 + hash，原 kitx）|
+| 基础库 | [pkg](https://github.com/oekit/pkg)（44 合 1）· [concurrency](https://github.com/oekit/concurrency) · [logx](https://github.com/oekit/logx)（统一日志门面，零依赖地基）· [core](https://github.com/oekit/core) · [kitx](https://github.com/oekit/kitx)（标识与校验 + hash；2027-01-01 自 authx 改回 kitx）|
 
 几条关键依赖链：
 
@@ -111,9 +111,10 @@ go get github.com/oekit/oekit@latest
 | `github.com/oekit/gorm` | `github.com/oekit/gormx`（v0.3.0 起） |
 | `github.com/oekit/istio` | `github.com/oekit/kitex/istio`（v0.5.0 起，微库已收编） |
 | `github.com/oekit/handler/xxx` | `github.com/oekit/hertz/xxx`（v0.5.0 起，微库已收编） |
-| `github.com/oekit/pkg/uidgen`、`github.com/oekit/pkg/validator`（pkg v0.10.0 拆出新仓 **kitx**——拆出时名为 kitx，并非今日的 authx） | `github.com/oekit/kitx/uidgen`、`github.com/oekit/kitx/validator`（kitx 时代，v0.14.0 起仓更名 authx） |
+| `github.com/oekit/pkg/uidgen`、`github.com/oekit/pkg/validator`（pkg v0.10.0 拆出新仓 **kitx**，即今日的 kitx；2026-11-23 曾改名 authx，2027-01-01 改回 kitx） | `github.com/oekit/kitx/uidgen`、`github.com/oekit/kitx/validator`（v0.27.0 起；v0.14.0–v0.26.4 期间名为 authx） |
 | `github.com/oekit/kitx/uidgen`、`github.com/oekit/kitx/validator`（kitx 旧路径，冻结于 v0.13.0） | `github.com/oekit/authx/uidgen`、`github.com/oekit/authx/validator`（v0.14.0 起，kitx 更名 authx） |
-| `github.com/oekit/<旧微库>`（stringx/slicex 等已删仓） | `github.com/oekit/pkg/xxx`（微库并入 pkg；uidgen/validator 于 pkg v0.10.0 拆出，见上两行 kitx→authx 迁移） |
+| `github.com/oekit/authx/uidgen`、`github.com/oekit/authx/validator`（v0.14.0–v0.26.4 的 authx 路径，冻结于 v0.26.4） | `github.com/oekit/kitx/uidgen`、`github.com/oekit/kitx/validator`（v0.27.0 起改回 kitx；改 import 前缀 + require 抬 v0.27.0） |
+| `github.com/oekit/<旧微库>`（stringx/slicex 等已删仓） | `github.com/oekit/pkg/xxx`（微库并入 pkg；uidgen/validator 于 pkg v0.10.0 拆出，见上三行 kitx/authx 迁移） |
 | `github.com/oekit/pkg/collectionx` | `github.com/oekit/pkg/container`（pkg v0.9.0 收编；旧包已删除，需改 import） |
 | `github.com/oekit/logx/shutdown` | `github.com/oekit/core/lifecycle`（logx v0.5.0 起旧包已删除，需改 import） |
 | `<mod>/<mod>` 双层路径（registry/nns/workflow/kitex/middleware/hertz） | `github.com/oekit/<mod>`（模块根，2026-10-17 收平） |
