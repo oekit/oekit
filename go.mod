@@ -4,7 +4,6 @@ go 1.26.0
 
 // ---- oekit BOM：矩阵兼容快照的地板 require（勿手改/勿 tidy，见 README）----
 require (
-	github.com/oekit/authx v0.26.4
 	github.com/oekit/bootstrap v0.9.7
 	github.com/oekit/bootstrap/nacos v0.3.30
 	github.com/oekit/bootstrap/obs v0.2.30
@@ -13,7 +12,7 @@ require (
 	github.com/oekit/core/transport/hertzbridge v0.1.4
 	github.com/oekit/data v0.33.2
 	github.com/oekit/etcdx v0.7.5
-	github.com/oekit/gormx v0.24.0
+	github.com/oekit/gormx v0.24.1
 	github.com/oekit/hertz v0.23.0
 	github.com/oekit/hertz/crudh v0.2.1
 	github.com/oekit/hertz/health/redischeck v0.1.3
@@ -26,6 +25,7 @@ require (
 	github.com/oekit/kitex/istio v0.7.3
 	github.com/oekit/kitex/nacosgov v0.2.8
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.21
+	github.com/oekit/kitx v0.27.0
 	github.com/oekit/logx v0.20.2
 	github.com/oekit/logx/hertzlog v0.2.2
 	github.com/oekit/logx/hlog v0.3.4
@@ -37,7 +37,7 @@ require (
 	github.com/oekit/nns v0.19.3
 	github.com/oekit/nns-endpoint v0.7.3
 	github.com/oekit/nns/nacos v0.3.1
-	github.com/oekit/pkg v0.94.4
+	github.com/oekit/pkg v0.95.0
 	github.com/oekit/redisx v0.27.7
 	github.com/oekit/registry v0.12.4
 	github.com/oekit/registry/nacos v0.4.3
