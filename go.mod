@@ -13,7 +13,7 @@ require (
 	github.com/oekit/data v0.33.2
 	github.com/oekit/etcdx v0.7.5
 	github.com/oekit/gormx v0.24.1
-	github.com/oekit/hertz v0.23.0
+	github.com/oekit/hertz v0.24.0
 	github.com/oekit/hertz/crudh v0.2.1
 	github.com/oekit/hertz/health/redischeck v0.1.3
 	github.com/oekit/hertz/hertzotel v0.1.5
@@ -32,7 +32,7 @@ require (
 	github.com/oekit/logx/kitexlog v0.1.16
 	github.com/oekit/logx/sink v0.1.5
 	github.com/oekit/metrics v0.8.5
-	github.com/oekit/middleware v0.34.8
+	github.com/oekit/middleware v0.35.0
 	github.com/oekit/network v0.19.5
 	github.com/oekit/nns v0.19.3
 	github.com/oekit/nns-endpoint v0.7.3
