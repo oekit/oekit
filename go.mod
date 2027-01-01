@@ -14,8 +14,8 @@ require (
 	github.com/oekit/etcdx v0.7.5
 	github.com/oekit/gormx v0.24.1
 	github.com/oekit/hertz v0.24.0
-	github.com/oekit/hertz/crudh v0.2.1
-	github.com/oekit/hertz/health/redischeck v0.1.3
+	github.com/oekit/hertz/crudh v0.2.2
+	github.com/oekit/hertz/health/redischeck v0.1.4
 	github.com/oekit/hertz/hertzotel v0.1.5
 	github.com/oekit/hertz/hertztracer v0.1.4
 	github.com/oekit/hertz/render v0.1.4
