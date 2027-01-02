@@ -37,7 +37,7 @@ require (
 	github.com/oekit/nns v0.19.3
 	github.com/oekit/nns-endpoint v0.7.3
 	github.com/oekit/nns/nacos v0.3.1
-	github.com/oekit/pkg v0.95.1
+	github.com/oekit/pkg v0.95.2
 	github.com/oekit/redisx v0.27.7
 	github.com/oekit/registry v0.12.4
 	github.com/oekit/registry/nacos v0.4.3
