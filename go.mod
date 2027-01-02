@@ -21,7 +21,7 @@ require (
 	github.com/oekit/hertz/render v0.1.4
 	github.com/oekit/httpx v0.21.4
 	github.com/oekit/k8s v0.3.11
-	github.com/oekit/kitex v0.17.0
+	github.com/oekit/kitex v0.18.0
 	github.com/oekit/kitex/istio v0.7.3
 	github.com/oekit/kitex/nacosgov v0.2.8
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.21

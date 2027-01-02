@@ -3,6 +3,10 @@
 oekit 组织**兼容矩阵快照（BOM）**仓：本仓自身即模块 `github.com/oekit/oekit`，
 声明「当前互相兼容的一组模块版本」。各模块独立 SemVer，数字本身不带兼容信息。
 
+## [v0.20.5] — 2027-01-02
+
+- chore(bom): 快照 v0.20.5——1 个模块版本入账：kitex **v0.17.0 → v0.18.0**；gen_matrix_go 重新生成 go.mod + matrix.go（44 模块）。
+
 ## [v0.20.4] — 2027-01-01
 
 - chore(bom): 快照 v0.20.4——2 个模块版本入账：hertz/crudh **v0.2.1 → v0.2.2**、hertz/health/redischeck **v0.1.3 → v0.1.4**；gen_matrix_go 重新生成 go.mod + matrix.go（44 模块）。
