@@ -12,20 +12,20 @@ require (
 	github.com/oekit/core/transport/hertzbridge v0.1.4
 	github.com/oekit/data v0.33.2
 	github.com/oekit/etcdx v0.7.5
-	github.com/oekit/gormx v0.24.1
+	github.com/oekit/gormx v0.24.2
 	github.com/oekit/hertz v0.24.0
 	github.com/oekit/hertz/crudh v0.2.2
 	github.com/oekit/hertz/health/redischeck v0.1.4
 	github.com/oekit/hertz/hertzotel v0.1.5
 	github.com/oekit/hertz/hertztracer v0.1.4
 	github.com/oekit/hertz/render v0.1.4
-	github.com/oekit/httpx v0.21.4
+	github.com/oekit/httpx v0.21.5
 	github.com/oekit/k8s v0.3.11
 	github.com/oekit/kitex v0.18.0
 	github.com/oekit/kitex/istio v0.7.3
 	github.com/oekit/kitex/nacosgov v0.2.8
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.22
-	github.com/oekit/kitx v0.27.0
+	github.com/oekit/kitx v0.27.1
 	github.com/oekit/logx v0.20.2
 	github.com/oekit/logx/hertzlog v0.2.2
 	github.com/oekit/logx/hlog v0.3.4
@@ -33,7 +33,7 @@ require (
 	github.com/oekit/logx/sink v0.1.5
 	github.com/oekit/metrics v0.8.5
 	github.com/oekit/middleware v0.35.1
-	github.com/oekit/network v0.19.5
+	github.com/oekit/network v0.19.7
 	github.com/oekit/nns v0.19.3
 	github.com/oekit/nns-endpoint v0.7.3
 	github.com/oekit/nns/nacos v0.3.1
