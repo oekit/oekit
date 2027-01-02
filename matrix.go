@@ -120,6 +120,61 @@ const matrixBreakingModules = 30
 // matrixBreakingTotal 是全部模块的破坏性条目总数（生成期常量，供 Matrix 一次分配平铺副本）。
 const matrixBreakingTotal = 278
 
+// versionEntry 是 (module 路径, 版本) 对：供 Versions() 热路径按静态表拷贝。
+type versionEntry struct {
+	path    string
+	version string
+}
+
+// versionEntries 是 matrixSnapshot 的轻量 (path, version) 平铺表（生成期按路径排序）：
+// Versions() 遍历它构建结果 map，避免迭代包内 map 的 MapIter 开销（零 import 约束）。
+var versionEntries = [...]versionEntry{
+	{"github.com/oekit/bootstrap", "v0.9.7"},
+	{"github.com/oekit/bootstrap/nacos", "v0.3.30"},
+	{"github.com/oekit/bootstrap/obs", "v0.2.30"},
+	{"github.com/oekit/concurrency", "v0.55.9"},
+	{"github.com/oekit/core", "v0.25.7"},
+	{"github.com/oekit/core/transport/hertzbridge", "v0.1.4"},
+	{"github.com/oekit/data", "v0.33.2"},
+	{"github.com/oekit/etcdx", "v0.7.5"},
+	{"github.com/oekit/gormx", "v0.24.2"},
+	{"github.com/oekit/hertz", "v0.24.0"},
+	{"github.com/oekit/hertz/crudh", "v0.2.2"},
+	{"github.com/oekit/hertz/health/redischeck", "v0.1.4"},
+	{"github.com/oekit/hertz/hertzotel", "v0.1.5"},
+	{"github.com/oekit/hertz/hertztracer", "v0.1.4"},
+	{"github.com/oekit/hertz/render", "v0.1.4"},
+	{"github.com/oekit/httpx", "v0.21.5"},
+	{"github.com/oekit/k8s", "v0.3.11"},
+	{"github.com/oekit/kitex", "v0.18.0"},
+	{"github.com/oekit/kitex/istio", "v0.7.3"},
+	{"github.com/oekit/kitex/nacosgov", "v0.2.8"},
+	{"github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel", "v0.7.22"},
+	{"github.com/oekit/kitx", "v0.27.1"},
+	{"github.com/oekit/logx", "v0.20.2"},
+	{"github.com/oekit/logx/hertzlog", "v0.2.2"},
+	{"github.com/oekit/logx/hlog", "v0.3.4"},
+	{"github.com/oekit/logx/kitexlog", "v0.1.16"},
+	{"github.com/oekit/logx/sink", "v0.1.5"},
+	{"github.com/oekit/metrics", "v0.8.5"},
+	{"github.com/oekit/middleware", "v0.35.1"},
+	{"github.com/oekit/network", "v0.19.7"},
+	{"github.com/oekit/nns", "v0.19.3"},
+	{"github.com/oekit/nns-endpoint", "v0.7.3"},
+	{"github.com/oekit/nns/nacos", "v0.3.1"},
+	{"github.com/oekit/pkg", "v0.95.1"},
+	{"github.com/oekit/redisx", "v0.27.7"},
+	{"github.com/oekit/registry", "v0.12.4"},
+	{"github.com/oekit/registry/nacos", "v0.4.3"},
+	{"github.com/oekit/registry/nacosimpl", "v0.3.10"},
+	{"github.com/oekit/timertask", "v0.6.11"},
+	{"github.com/oekit/timertask/redis", "v0.5.9"},
+	{"github.com/oekit/tracing", "v0.11.3"},
+	{"github.com/oekit/tracing/gormotel", "v0.1.2"},
+	{"github.com/oekit/tracing/redisotel", "v0.1.2"},
+	{"github.com/oekit/workflow", "v0.14.4"},
+}
+
 // 以下三个派生索引由 init 从 matrixSnapshot **单源**构建（不再重复生成同一份
 // 字面量）：versionsSnapshot 按 module 路径索引版本；breakingSnapshot 只收录
 // 有破坏性条目的模块；breakingModulesSnapshot 按矩阵序预存有 breaking 的路径。
@@ -146,9 +201,10 @@ func copyBreaking(in []Breaking) []Breaking {
 	if in == nil {
 		return nil
 	}
-	out := make([]Breaking, len(in))
-	copy(out, in)
-	return out
+	if len(in) == 0 {
+		return []Breaking{}
+	}
+	return append([]Breaking(nil), in...)
 }
 
 // Matrix 返回全部模块的版本声明（**副本**）。
@@ -162,19 +218,18 @@ func copyBreaking(in []Breaking) []Breaking {
 // 迁移写法：range oekit.Matrix → range oekit.Matrix()；len(oekit.Matrix) → len(oekit.Matrix())。
 func Matrix() []Module {
 	out := make([]Module, len(matrixSnapshot))
+	copy(out, matrixSnapshot)
 	flat := make([]Breaking, matrixBreakingTotal)
 	off := 0
 	for i := range matrixSnapshot {
-		m := matrixSnapshot[i]
-		n := len(m.Breaking)
+		n := len(matrixSnapshot[i].Breaking)
 		if n == 0 {
-			m.Breaking = []Breaking{}
-		} else {
-			copy(flat[off:off+n], m.Breaking)
-			m.Breaking = flat[off : off+n : off+n]
-			off += n
+			out[i].Breaking = []Breaking{}
+			continue
 		}
-		out[i] = m
+		copy(flat[off:off+n], matrixSnapshot[i].Breaking)
+		out[i].Breaking = flat[off : off+n : off+n]
+		off += n
 	}
 	return out
 }
@@ -184,9 +239,9 @@ func Matrix() []Module {
 // ⚠️ v0.2.0 起 Versions 是**函数**（旧版是导出的可变 map）：
 // 迁移写法：oekit.Versions["x"] → oekit.Versions()["x"]。
 func Versions() map[string]string {
-	out := make(map[string]string, len(versionsSnapshot))
-	for k, v := range versionsSnapshot {
-		out[k] = v
+	out := make(map[string]string, len(versionEntries))
+	for i := range versionEntries {
+		out[versionEntries[i].path] = versionEntries[i].version
 	}
 	return out
 }
