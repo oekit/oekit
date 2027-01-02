@@ -24,7 +24,7 @@ require (
 	github.com/oekit/kitex v0.18.0
 	github.com/oekit/kitex/istio v0.7.3
 	github.com/oekit/kitex/nacosgov v0.2.8
-	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.21
+	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.22
 	github.com/oekit/kitx v0.27.0
 	github.com/oekit/logx v0.20.2
 	github.com/oekit/logx/hertzlog v0.2.2
@@ -32,12 +32,12 @@ require (
 	github.com/oekit/logx/kitexlog v0.1.16
 	github.com/oekit/logx/sink v0.1.5
 	github.com/oekit/metrics v0.8.5
-	github.com/oekit/middleware v0.35.0
+	github.com/oekit/middleware v0.35.1
 	github.com/oekit/network v0.19.5
 	github.com/oekit/nns v0.19.3
 	github.com/oekit/nns-endpoint v0.7.3
 	github.com/oekit/nns/nacos v0.3.1
-	github.com/oekit/pkg v0.95.0
+	github.com/oekit/pkg v0.95.1
 	github.com/oekit/redisx v0.27.7
 	github.com/oekit/registry v0.12.4
 	github.com/oekit/registry/nacos v0.4.3
